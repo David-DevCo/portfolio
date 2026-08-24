@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 const experiencias = [
   { 
@@ -74,9 +74,9 @@ export default function ExperienciasCarrusel() {
   const tarjetasVisibles = 3;
   const maxIndex = experiencias.length - tarjetasVisibles;
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     setCurrentIndex((prevIndex) => (prevIndex >= maxIndex ? 0 : prevIndex + 1));
-  };
+  }, [maxIndex]);
 
   const prevSlide = () => {
     setCurrentIndex((prevIndex) => (prevIndex === 0 ? maxIndex : prevIndex - 1));
@@ -91,7 +91,7 @@ export default function ExperienciasCarrusel() {
         clearTimeout(timeoutRef.current);
       }
     };
-  }, [currentIndex, isPaused]);
+  }, [currentIndex, isPaused, nextSlide]);
 
   return (
     <div className="experiences-carousel-section">
