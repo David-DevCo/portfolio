@@ -24,7 +24,7 @@ const About = () => {
               <div className="about-image-wrapper">
                 <img
                   src="img/about/me_2026.jpeg"
-                  alt="David Ramirez - Senior Developer"
+                  alt="David Ramirez, desarrollador de software"
                   className="about-image"
                 />
                 <div className="about-image-overlay"></div>
@@ -32,7 +32,7 @@ const About = () => {
               {/* Floating badge */}
               <div className="about-experience-badge">
                 <span className="experience-number">10+</span>
-                <span className="experience-text">Years Experience</span>
+                <span className="experience-text">años de experiencia</span>
               </div>
             </div>
           </div>
@@ -49,12 +49,12 @@ const About = () => {
               <div className="about-header">
                 <span className="about-badge">
                   <span className="badge-dot"></span>
-                  About Me
+                  Sobre mí
                 </span>
                 <h1 className="about-title">
-                  <span className="gradient-text">Senior Developer</span>
+                  <span className="gradient-text">Desarrollador de software senior</span>
                   <br />
-                  & Tech Educator
+                  y educador tecnológico
                 </h1>
                 <p className="about-subtitle">
                   <span className="color-theme">@CODEJAR</span> • Villavicencio, Colombia
@@ -64,40 +64,40 @@ const About = () => {
               {/* Description */}
               <div className="about-description">
                 <p className="about-quote">
-                  "First, solve the problem. Then, write your code."
+                  "Primero, resuelve el problema. Después, escribe tu código."
                 </p>
                 <p className="about-text">
-                  Technology has the power to make everyone's lives better. 
-                  I'm passionate about teaching the next generation of developers 
-                  through hands-on, practical learning.
+                  La tecnología tiene el poder de mejorar la vida de todos.
+                  Me apasiona formar a la próxima generación de desarrolladores
+                  con un aprendizaje práctico, haciendo desde el primer día.
                 </p>
               </div>
 
               {/* Info Grid */}
               <div className="about-info-grid">
                 <div className="info-item">
-                  <span className="info-label">Experience</span>
-                  <span className="info-value">10+ Years</span>
+                  <span className="info-label">Experiencia</span>
+                  <span className="info-value">10+ años</span>
                 </div>
                 <div className="info-item">
-                  <span className="info-label">Residence</span>
+                  <span className="info-label">País</span>
                   <span className="info-value">Colombia</span>
                 </div>
                 <div className="info-item">
-                  <span className="info-label">City</span>
+                  <span className="info-label">Ciudad</span>
                   <span className="info-value">Villavicencio</span>
                 </div>
                 <div className="info-item">
-                  <span className="info-label">Email</span>
+                  <span className="info-label">Correo</span>
                   <span className="info-value">cmurillo_23@hotmail.com</span>
                 </div>
                 <div className="info-item">
-                  <span className="info-label">Phone</span>
+                  <span className="info-label">Teléfono</span>
                   <span className="info-value">323 280 52 47</span>
                 </div>
                 <div className="info-item">
-                  <span className="info-label">Dolar Hoy</span>
-                  <span className="info-value">{serviceDolar || "Loading..."}</span>
+                  <span className="info-label">Dólar hoy</span>
+                  <span className="info-value">{serviceDolar || "Cargando..."}</span>
                 </div>
               </div>
 
@@ -107,11 +107,11 @@ const About = () => {
                   className="btn btn-primary-green"
                   target="_blank"
                   rel="noreferrer"
-                  href="https://aply-models.s3.amazonaws.com/estudio91/CV.David_Ramirez.pdf"
-                  download
+                  href="/cv/david_cv.pdf"
+                  download="David_Ramirez_CV.pdf"
                 >
                   <i className="fa fa-download"></i>
-                  Download CV
+                  Descargar CV
                 </a>
                 <a
                   className="btn btn-secondary-green"
@@ -120,7 +120,7 @@ const About = () => {
                   href="https://www.youtube.com/channel/UCz7eedmxjkdv-FL9H0mFr8Q"
                 >
                   <i className="fa fa-youtube-play"></i>
-                  YouTube Channel
+                  Canal de YouTube
                 </a>
               </div>
             </div>

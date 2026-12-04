@@ -1,15 +1,11 @@
 import React from "react";
+import CursoDetalle from "../views/all-home-version/CursoDetalle";
 import Cursos from "../views/all-home-version/Cursos";
-import FrontEnd from "../views/all-home-version/FrontEnd";
-import BackEnd from "../views/all-home-version/BackEnd";
 import Inicio from "../views/all-home-version/Inicio";
-import ComoCrearProyectoWeb from "../views/all-home-version/ComoCrearProyectoWeb";
-import BasesDeDatos from "../views/all-home-version/BasesDeDatos";
-import Apps from "../views/all-home-version/Apps";
 import Planes from "../views/all-home-version/Planes";
-import ArquitecturaDeSoftware from "../views/all-home-version/ArquitecturaDeSoftware";
+import Servicios from "../views/all-home-version/Servicios";
 import NotFound from "../views/NotFound";
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 import ScrollTopBehaviour from "../components/ScrollTopBehaviour";
 
 const Routes = () => {
@@ -19,14 +15,16 @@ const Routes = () => {
         <ScrollTopBehaviour />
         <Switch>
           <Route exact path="/" component={Inicio} />
-          <Route path="/cursos" component={Cursos} />
+          <Route path="/cursos/:id" component={CursoDetalle} />
+          <Route exact path="/cursos" component={Cursos} />
+          <Route path="/servicios" component={Servicios} />
           <Route path="/planes" component={Planes} />
-          <Route path="/front-end" component={FrontEnd} />
-          <Route path="/back-end" component={BackEnd} />
-          <Route path="/bases-de-datos" component={BasesDeDatos} />
-          <Route path="/apps" component={Apps} />
-          <Route path="/arquitectura-de-software" component={ArquitecturaDeSoftware} />
-          <Route path="/como-crear-proyecto-web" component={ComoCrearProyectoWeb} />
+          <Redirect from="/front-end" to="/cursos/web-js" />
+          <Redirect from="/back-end" to="/cursos/web-js" />
+          <Redirect from="/bases-de-datos" to="/cursos/bases-de-datos" />
+          <Redirect from="/apps" to="/cursos/flutter" />
+          <Redirect from="/arquitectura-de-software" to="/cursos/poo" />
+          <Redirect from="/como-crear-proyecto-web" to="/cursos" />
           <Route component={NotFound} />
         </Switch>
       </Router>

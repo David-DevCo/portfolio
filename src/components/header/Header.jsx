@@ -29,17 +29,23 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="header-menu-desktop">
-            <NavLink to="/" className="header-nav-link" end>
+            <NavLink exact to="/" className="header-nav-link" activeClassName="active">
               Inicio
             </NavLink>
-            <a href="#about" className="header-nav-link">
-              About
+            <NavLink to="/cursos" className="header-nav-link nav-cursos" activeClassName="active">
+              Cursos
+            </NavLink>
+            <NavLink to="/servicios" className="header-nav-link" activeClassName="active">
+              Servicios
+            </NavLink>
+            <a href="/#about" className="header-nav-link">
+              Sobre mí
             </a>
-            <a href="#work" className="header-nav-link">
-              Experiencias
+            <a href="/#work" className="header-nav-link">
+              Experiencia
             </a>
-            <a href="#services" className="header-nav-link">
-              Skills
+            <a href="/#services" className="header-nav-link">
+              Habilidades
             </a>
             <a
               href="https://www.linkedin.com/in/david-murillo-7bab9067/"
@@ -62,12 +68,12 @@ const Header = () => {
           {/* CTA Button */}
           <div className="header-cta">
             <a
-              href="https://aply-models.s3.amazonaws.com/estudio91/CV.David_Ramirez.pdf"
-              download
+              href="/cv/david_cv.pdf"
+              download="David_Ramirez_CV.pdf"
               className="header-btn-download"
             >
               <i className="fa fa-download"></i>
-              CV
+              Descargar CV
             </a>
           </div>
 
@@ -75,7 +81,7 @@ const Header = () => {
           <button
             className={`header-toggler ${isOpen ? "active" : ""}`}
             onClick={toggleMenu}
-            aria-label="Toggle menu"
+            aria-label="Abrir menú"
           >
             <span className="toggler-line"></span>
             <span className="toggler-line"></span>
@@ -86,17 +92,23 @@ const Header = () => {
         {/* Mobile Menu */}
         <div className={`header-mobile-menu ${isOpen ? "open" : ""}`}>
           <div className="mobile-menu-content">
-            <NavLink to="/" className="mobile-nav-link" onClick={closeMenu}>
+            <NavLink exact to="/" className="mobile-nav-link" activeClassName="active" onClick={closeMenu}>
               Inicio
             </NavLink>
-            <a href="#about" className="mobile-nav-link" onClick={closeMenu}>
-              About
+            <NavLink to="/cursos" className="mobile-nav-link nav-cursos" activeClassName="active" onClick={closeMenu}>
+              Cursos
+            </NavLink>
+            <NavLink to="/servicios" className="mobile-nav-link" activeClassName="active" onClick={closeMenu}>
+              Servicios
+            </NavLink>
+            <a href="/#about" className="mobile-nav-link" onClick={closeMenu}>
+              Sobre mí
             </a>
-            <a href="#work" className="mobile-nav-link" onClick={closeMenu}>
-              Experiencias
+            <a href="/#work" className="mobile-nav-link" onClick={closeMenu}>
+              Experiencia
             </a>
-            <a href="#services" className="mobile-nav-link" onClick={closeMenu}>
-              Skills
+            <a href="/#services" className="mobile-nav-link" onClick={closeMenu}>
+              Habilidades
             </a>
             <div className="mobile-menu-divider"></div>
             <a
@@ -121,13 +133,13 @@ const Header = () => {
             </a>
             <div className="mobile-menu-divider"></div>
             <a
-              href="https://aply-models.s3.amazonaws.com/estudio91/CV.David_Ramirez.pdf"
-              download
+              href="/cv/david_cv.pdf"
+              download="David_Ramirez_CV.pdf"
               className="mobile-btn-download"
               onClick={closeMenu}
             >
               <i className="fa fa-download"></i>
-              Download CV
+              Descargar CV
             </a>
           </div>
         </div>

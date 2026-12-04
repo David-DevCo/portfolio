@@ -204,6 +204,10 @@
     background-color: rgba(255, 255, 255, 0.05);
     color: $brand-green;
   }
+
+  &.active {
+    color: $brand-green;
+  }
 }
 
 .mobile-menu-divider {
@@ -230,5 +234,19 @@
   &:hover {
     background-color: $brand-green-hover;
     box-shadow: 0 0 25px $brand-green-glow;
+  }
+}
+
+// Enlace "Cursos" destacado en amarillo (desktop y móvil)
+.header-nav-link.nav-cursos,
+.mobile-nav-link.nav-cursos {
+  background-color: #facc15;
+  color: #1a1503;
+  font-weight: 600;
+
+  &:hover,
+  &.active {
+    background-color: #fde047;
+    color: #1a1503;
   }
 }

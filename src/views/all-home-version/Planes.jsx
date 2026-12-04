@@ -6,11 +6,11 @@ import 'react-floating-whatsapp-button/dist/index.css';
 
 const tecnologias = [
   { name: 'Linux y Consola', desc: 'Aprende a moverte por el sistema operativo que corre internet.' },
-  { name: 'Servidores', desc: 'Configuracion, despliegue y administracion de servidores reales.' },
+  { name: 'Servidores', desc: 'Configuración, despliegue y administracion de servidores reales.' },
   { name: 'Cloud Computing', desc: 'Sube tus aplicaciones a la nube y entiende la infraestructura moderna.' },
   { name: 'Frontend (JS / React)', desc: 'Domina Javascript moderno y crea interfaces interactivas con React.' },
-  { name: 'Backend con Node.js', desc: 'Escribe logica del lado del servidor, APIs y manejo de datos.' },
-  { name: 'Arquitectura de Software', desc: 'Aprende a disenar sistemas escalables y buenas practicas.' },
+  { name: 'Backend con Node.js', desc: 'Escribe lógica del lado del servidor, APIs y manejo de datos.' },
+  { name: 'Arquitectura de Software', desc: 'Aprende a diseñar sistemas escalables y buenas practicas.' },
 ];
 
 const Planes = () => {
@@ -25,15 +25,15 @@ const Planes = () => {
           <div className="badge-wrapper" data-aos="fade-up">
             <span className="badge-tech">
               <span className="dot-pulse"></span>
-              Learn by Doing
+              Aprender haciendo
             </span>
           </div>
           <h1 data-aos="fade-up" data-aos-delay="100">
             Invierte en tu Futuro <br />
-            <span className="text-gradient-green">de forma practica.</span>
+            <span className="text-gradient-green">de forma práctica.</span>
           </h1>
           <p className="hero-desc" data-aos="fade-up" data-aos-delay="200">
-            Un unico programa presencial intensivo donde aprendes haciendo desde el primer dia.
+            Un único programa presencial intensivo donde aprendes haciendo desde el primer día.
           </p>
         </div>
       </section>
@@ -49,7 +49,7 @@ const Planes = () => {
               <div className="card-header-plan">
                 <span className="popular-tag">CURSO PRESENCIAL INCLUSIVO</span>
                 <h2>Todo el Programa</h2>
-                <p className="plan-desc">Acompanamiento en vivo, laboratorios praticos y acceso a la comunidad.</p>
+                <p className="plan-desc">Acompañamiento en vivo, laboratorios prácticos y acceso a la comunidad.</p>
                 
                 <div className="price-container">
                   <span className="currency">$</span>
@@ -68,7 +68,7 @@ const Planes = () => {
               </div>
 
               <div className="card-features-plan">
-                <h3>Que vas a aprender?</h3>
+                <h3>¿Qué vas a aprender?</h3>
                 <div className="features-grid">
                   {tecnologias.map((tech, index) => (
                     <div key={index} className="feature-item">
@@ -96,7 +96,7 @@ const Planes = () => {
       <FloatingWhatsApp
         zIndex="1"
         phone='+573232805247'
-        popupMessage="Hola, quiero informacion sobre el curso"
+        popupMessage="Hola, quiero información sobre el curso"
         accountName="DAVID"
       />
 

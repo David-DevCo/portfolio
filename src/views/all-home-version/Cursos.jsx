@@ -1,77 +1,101 @@
 import React from "react";
 import Header from "../../components/header/Header";
-import Portfolio from "../../components/portfolio/cursosIMG";
 import Footer from "../../components/footer/FooterAnimation";
 import useDocumentTitle from "../../components/useDocumentTitle";
 import { FloatingWhatsApp } from "react-floating-whatsapp-button";
 import "react-floating-whatsapp-button/dist/index.css";
-import { Link } from "react-router-dom";
+import CursosLista from "../../components/talleres/CursosLista";
+import CallbackForm from "../../components/talleres/CallbackForm";
+import Instructor from "../../components/talleres/Instructor";
+
+const formato = [
+  ["Duración", "4 semanas"],
+  ["Formato", "Sesiones prácticas + entrega semanal"],
+  ["Cierre", "Proyecto final revisado"],
+  ["Cupos", "Grupos pequeños"],
+  ["Orden", "Cada taller es independiente"],
+];
+
+const semanasTipo = [
+  ["Bases", "Fijo el vocabulario y las herramientas con ejercicios cortos."],
+  ["Profundizar", "Llevamos esas bases a casos con más detalle y errores reales."],
+  ["Integrar", "Unimos las piezas en una sola aplicación que funcione."],
+  ["Proyecto final", "Cierro con un proyecto aplicado que reviso contigo."],
+];
+
 
 const Cursos = () => {
   useDocumentTitle("Cursos - David Ramirez");
+
   return (
     <div className="home-dark">
       <Header />
 
-      {/* Hero Section */}
-      <section className="hero-section-custom">
-        <div className="container">
-          <div className="badge-wrapper" data-aos="fade-up">
-            <span className="badge-tech">
-              <span className="dot-pulse"></span>
-              Learn by Doing
-            </span>
+      <main className="talleres-page">
+        <section className="tl-intro">
+          <div className="tl-intro-top">
+            <div className="tl-intro-text">
+              <p className="tl-label">Talleres · David Ramirez</p>
+              <h1>Crear software en la era de la IA</h1>
+              <p className="tl-subtitulo">Talleres intensivos de 4 semanas</p>
+              <p>
+                Cada taller dura cuatro semanas y se trabaja sobre código desde
+                la primera sesión. Hay una entrega cada semana, así que siempre
+                sabes qué llevas hecho, y al final armamos un proyecto aplicado
+                que reviso contigo. Los talleres son independientes: puedes tomar
+                solo el que necesitas, sin haber hecho ningún otro antes.
+              </p>
+            </div>
+            <dl className="tl-formato">
+              {formato.map(([k, v]) => (
+                <div key={k} className="tl-formato-row">
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <h1 data-aos="fade-up" data-aos-delay="100">
-            Nuestros Cursos <br />
-            <span className="text-gradient-green">aprender haciendo.</span>
-          </h1>
-          <p className="hero-desc" data-aos="fade-up" data-aos-delay="200">
-            En nuestros cursos no solo aprendes conceptos, los aplicas.
-            Construye proyectos reales, resuelve problemas y domina las
-            tecnologias que usa la industria.
+          <ol className="tl-semanas-tipo">
+            {semanasTipo.map(([t, d], i) => (
+              <li key={t}>
+                <span className="tl-mono">Semana {i + 1}</span>
+                <strong>{t}</strong>
+                <span>{d}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <CursosLista conFiltro />
+
+        <section id="contacto" className="tl-callback">
+          <h2>¿Quieres que te contacte?</h2>
+          <p>
+            Déjame tu nombre y el curso que te interesa y te escribo para
+            contarte fechas, horarios y precio. Los primeros grupos son piloto,
+            con cupo reducido y precio de lanzamiento.
           </p>
-          <div className="hero-actions" data-aos="fade-up" data-aos-delay="300">
-            <Link to="/front-end" className="btn-primary-green">
-              Front-End
-            </Link>
-            <Link to="/back-end" className="btn-secondary-green">
-              Back-End
-            </Link>
-          </div>
-        </div>
-      </section>
+          <CallbackForm />
+          <a
+            className="tl-link tl-callback-link"
+            href="https://www.linkedin.com/in/david-murillo-7bab9067/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver mi perfil en LinkedIn
+          </a>
+        </section>
 
-      {/* Cursos Grid */}
-      <section className="cursos-section">
-        <div className="container">
-          <div className="cursos-header" data-aos="fade-up">
-            <span className="about-badge">
-              <span className="badge-dot"></span>
-              Nuestros Cursos
-            </span>
-            <h2 className="cursos-title">
-              Domina las <span className="gradient-text">tecnologias</span> del
-              mercado
-            </h2>
-            <p className="cursos-subtitle">
-              Cursos presenciales disenados para developers que quieren ir al
-              siguiente nivel. Aprende con proyectos reales.
-            </p>
-          </div>
-          <Portfolio />
-        </div>
-      </section>
+        <Instructor />
+      </main>
 
-      {/* Floating WhatsApp */}
       <FloatingWhatsApp
         zIndex="1"
         phone="+573232805247"
-        popupMessage="Hola! Quiero informacion sobre los cursos"
+        popupMessage="Hola, quiero información sobre los talleres"
         accountName="David Ramirez"
       />
 
-      {/* Footer */}
       <Footer />
     </div>
   );

@@ -1,26 +1,33 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
-const experiencias = [
+export const experiencias = [
+  {
+    title: 'Flutter Developer · Coordinador de desarrollo',
+    company: 'PentagranM',
+    img: null,
+    link: 'https://pentagranm.com/',
+    description: 'Apps móviles en Flutter y arquitectura de streaming en Google Cloud (GCP).'
+  },
   { 
     title: 'Software Engineer', 
     company: 'Karrot', 
     img: '1',
     link: 'https://www.adventiscg.com/adventis-newsletter',
-    description: 'Desarrollo de plataformas de delivery y logistica.'
+    description: 'Desarrollo de plataformas de delivery y logística.'
   },
   { 
     title: 'Full Stack Developer', 
     company: 'Adventis', 
     img: '2',
     link: 'https://www.adventiscg.com/adventis-newsletter',
-    description: 'Sistemas de gestion empresarial y newsletters.'
+    description: 'Sistemas de gestión empresarial y newsletters.'
   },
   { 
     title: 'Full Stack Developer', 
     company: 'DANE', 
     img: '3',
     link: 'http://gdpdane.iyata.net/login',
-    description: 'Sistema de gestion de datos nacionales.'
+    description: 'Sistema de gestión de datos nacionales.'
   },
   { 
     title: 'Senior Developer', 
@@ -34,7 +41,7 @@ const experiencias = [
     company: 'Cien Cuadras', 
     img: '5',
     link: 'https://www.ciencuadras.com/',
-    description: 'Plataforma de bienraices inmuebles.'
+    description: 'Plataforma de bienes raíces e inmuebles.'
   },
   { 
     title: 'Infraestructura AWS', 
@@ -48,21 +55,21 @@ const experiencias = [
     company: 'Ipm-X', 
     img: '7',
     link: 'https://ipm-x.com/',
-    description: 'Liderazgo tecnico y desarrollo de producto.'
+    description: 'Liderazgo técnico y desarrollo de producto.'
   },
   { 
     title: 'Full Stack Developer', 
     company: 'Comfy', 
     img: '8',
     link: 'https://comfy.com.co',
-    description: 'Plataforma de comercio electronico.'
+    description: 'Plataforma de comercio electrónico.'
   },
   { 
     title: 'Senior Developer', 
     company: 'SmartQuick', 
     img: '9',
     link: 'https://enterprise.smartquick.com.co/login',
-    description: 'Sistema empresarial de gestion y logistica.'
+    description: 'Sistema empresarial de gestión y logística.'
   },
 ];
 
@@ -100,7 +107,7 @@ export default function ExperienciasCarrusel() {
         <div className="carousel-header">
           <span className="badge-tech">Portafolio</span>
           <h2>Proyectos y Experiencia</h2>
-          <p>Una muestra de las plataformas reales que he disenado y desplegado en produccion.</p>
+          <p>Una muestra de las plataformas reales que he diseñado y desplegado en producción.</p>
         </div>
 
         <div 
@@ -132,11 +139,17 @@ export default function ExperienciasCarrusel() {
                     className="experience-card"
                   >
                     <div className="card-image-box">
-                      <img 
-                        src={`/img/portafolio/${exp.img}.jpg`} 
-                        alt={exp.company}
-                        className="portfolio-img"
-                      />
+                      {exp.img ? (
+                        <img 
+                          src={`/img/portafolio/${exp.img}.jpg`} 
+                          alt={exp.company}
+                          className="portfolio-img"
+                        />
+                      ) : (
+                        <div className="portfolio-img portfolio-img-texto" aria-hidden="true">
+                          {exp.company}
+                        </div>
+                      )}
                       <span className="tech-badge-overlay">{exp.company}</span>
                     </div>
                     <div className="card-info">

@@ -3,22 +3,23 @@ import React from "react";
 const educationData = [
   {
     year: "2018",
-    title: "Tecnologo Formulacion de proyectos",
+    title: "Tecnólogo Formulación de proyectos",
     institution: "SENA",
   },
   {
     year: "2015",
-    title: "Tecnico en Programacion de Software",
-    institution: "SENA | Bogota",
+    title: "Técnico en Programación de Software",
+    institution: "SENA | Bogotá",
   },
 ];
 
 const experienceData = [
+  { year: "07/2026-hoy", company: "PentagranM", role: "Flutter Developer · Coordinador de desarrollo · Arquitectura GCP streaming" },
   { year: "2024-2026", company: "Karrot", role: "Software Engineer" },
   { year: "2023", company: "Joonik / Adventis.com", role: "Full Stack Developer" },
   { year: "2023", company: "Teleperformance / Claro - Despegar", role: "Full Stack Developer" },
   { year: "2020-2022", company: "Insoftar / Ciencuadras.com", role: "Full Stack Developer" },
-  { year: "2019-2020", company: "Nivelics / Seguros Bolivar", role: "Arquitecto de Infraestructura Jr" },
+  { year: "2019-2020", company: "Nivelics / Seguros Bolívar", role: "Arquitecto de Infraestructura Jr" },
   { year: "2017-11/2018", company: "Interfire SAS", role: "Coordinador de Desarrollo" },
   { year: "2015-2021", company: "Creamos SAS", role: "Coordinador de Desarrollo" },
 ];

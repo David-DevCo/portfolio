@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -13,6 +14,11 @@ const Footer = () => {
 
         {/* Links */}
         <div className="footer-links">
+          <Link to="/cursos">Cursos</Link>
+          <Link to="/servicios">Servicios</Link>
+          <a href="/cv/david_cv.pdf" download="David_Ramirez_CV.pdf">
+            Descargar CV
+          </a>
           <a
             href="https://www.linkedin.com/in/david-murillo-7bab9067/"
             target="_blank"
@@ -39,9 +45,9 @@ const Footer = () => {
         {/* Copyright */}
         <div className="footer-copyright">
           <p>
-            © {new Date().getFullYear()} David Ramirez • Senior Developer
+            © {new Date().getFullYear()} David Ramirez • Desarrollador de software senior
           </p>
-          <p className="footer-location">Villavicencio, Colombia</p>
+          <p className="footer-location">Desarrollo de software a la medida · Villavicencio, Meta</p>
         </div>
       </div>
     </footer>

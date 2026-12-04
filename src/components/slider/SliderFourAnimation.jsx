@@ -25,22 +25,22 @@ const Slider = () => {
       <div className="hero-video-content" data-aos="fade-up">
         <span className="badge-tech">
           <span className="dot-pulse"></span>
-          Learning by Doing
+          Aprender haciendo
         </span>
         
         <h1>
-          I'm <span className="name-highlight">David</span>
+          Soy <span className="name-highlight">David</span>
         </h1>
         
-        <h2>Construyo software. Enseño a crearlo.</h2>
+        <h2>Crear software en la era de la IA</h2>
         
         <p>
-          Menos diapositivas, mas terminal. Cursos presenciales de <strong>Linux</strong>, <strong>Servidores</strong>, <strong>Cloud</strong> y desarrollo moderno.
+          Talleres intensivos de 4 semanas, independientes entre sí: desarrollo de software con agentes de IA, apps móviles, web, nube con AWS y GCP, datos, ciberseguridad, bases de datos y más.
         </p>
 
         <div className="hero-actions-video">
-          <Link to="/cursos" className="btn-primary-green">Ver Temario</Link>
-          <Link to="/planes" className="btn-secondary-green-transparent">Ver Planes</Link>
+          <Link to="/cursos" className="btn-primary-green">Ver cursos</Link>
+          <Link to="/cursos#contacto" className="btn-secondary-green-transparent">Pedir información</Link>
         </div>
       </div>
     </section>

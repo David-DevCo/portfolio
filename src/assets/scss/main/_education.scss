@@ -1423,3 +1423,15 @@
     }
   }
 }
+
+// Tarjeta sin imagen: nombre de la empresa como portada
+.experience-card .card-image-box .portfolio-img-texto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: $brand-green;
+  background-color: #0d131f;
+}
