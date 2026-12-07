@@ -37,7 +37,7 @@
 | `carrusel-1.png` … `carrusel-5.png` | 1:1 | Gancho → temario → 3 agentes → internet → separa tu cupo | Anuncio D (carrusel) |
 | `historia.png` | 9:16 | Gancho + WhatsApp, con zonas seguras | Stories |
 | `../../flyers/flutter-agentes-ia.png` | 4:5 | Pieza completa | Feed (opcional) |
-| `/videos/flutter-agentes-ia.mp4` | 9:16, 31 s | Video con música | Reels y Stories |
+| `/videos/flutter-agentes-ia.mp4` | 9:16, 35 s | Video con música | Reels y Stories |
 
 **Cómo probar:** pon A, B, C y el carrusel en el mismo conjunto de anuncios. Después de 4–5 días, apaga los dos con el costo por conversación más alto y deja correr los mejores.
 
@@ -62,7 +62,7 @@
 **Para C (resultado) y el carrusel:**
 > ¿Quieres empezar el año con tu propia app en el celular?
 > En 4 semanas la construyes tú, con Flutter, Dart, VS Code y Claude Code, y entiendes qué pasa entre tu app, la API y la nube.
-> Requisitos: 16 años o más y un portátil con mínimo 4 GB de RAM.
+> Requisitos: 16 años o más y un portátil con mínimo 4 GB de RAM (recomendado 8 GB).
 > Escribe FLUTTER al WhatsApp para separar tu cupo.
 
 ### Títulos (máx. 40 caracteres)
@@ -87,7 +87,7 @@
 > 📍 Presencial en Instituto IDEGO, Cl. 16 #40A-40, Villavicencio
 > ✅ Terminas con tu app instalada en tu celular
 >
-> Requisitos: 16 años o más, portátil propio con mínimo 4 GB de RAM (Windows, Linux o macOS).
+> Requisitos: 16 años o más, portátil propio con mínimo 4 GB de RAM, recomendado 8 GB (Windows, Linux o macOS).
 >
 > Temario y brochure: https://codejar.me/cursos/flutter-agentes-ia
 >

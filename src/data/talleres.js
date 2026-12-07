@@ -29,7 +29,7 @@ export const rutas = [
 // Requisitos mínimos para inscribirse (aplican a todos los talleres)
 export const requisitosMinimos = [
   "Tener 16 años o más",
-  "Portátil propio con mínimo 4 GB de RAM",
+  "Portátil propio: mínimo 4 GB de RAM (recomendado 8 GB)",
   "Sistema operativo Windows, Linux o macOS",
 ];
 

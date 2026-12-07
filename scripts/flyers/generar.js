@@ -106,7 +106,7 @@ const html = (t) => {
     <div class="sitio mono">codejar.me/cursos/${t.id}</div>
   </div>
 
-  <div class="tag">Inicio: 4 de enero al 29 de enero</div>
+  <div class="tag">Inicio: 4 al 29 de enero de 2027</div>
 
   <h1>Tu primera app móvil en <em>4 semanas</em></h1>
   <p class="gancho">No solo le pidas código a la IA: <b>crea tu app y entiende cómo funciona por dentro.</b></p>

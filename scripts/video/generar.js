@@ -19,8 +19,9 @@ const FFMPEG = process.env.FFMPEG_PATH || "ffmpeg";
 const FOTO = "file://" + path.join(ROOT, "public", "img", "about", "me_2026.jpeg");
 const W = 1080;
 const H = 1920;
-const DUR = 4; // segundos por escena
-const FADE = 0.6;
+// Segundos por escena: más tiempo en gancho (01), agentes (03), datos (08) y requisitos (09)
+const DURS = [5, 3.5, 5, 3.5, 4.2, 3.5, 3.5, 5.2, 5.2];
+const FADE = 0.5; // fundido a negro: nunca se superponen textos de dos escenas
 const FPS = 30;
 
 const svg = (Icon, color, size) => renderToStaticMarkup(React.createElement(Icon, { size, color }));
@@ -69,7 +70,7 @@ function escenas(t, req) {
   // 1. Gancho
   lista.push([`
     <div class="centro">
-      <div class="tag">Inicio: 4 de enero al 29 de enero</div>
+      <div class="tag" style="font-size:30px">Inicio: 4 al 29 de enero de 2027</div>
       <h1 style="margin-top:50px">Tu primera app móvil en <em>4 semanas</em></h1>
       <p class="lead" style="margin-top:44px; font-size:50px; color:#cbd5e1">No solo le pidas código a la IA: <b style="color:#f8fafc">crea tu app y entiende cómo funciona por dentro.</b></p>
     </div>`]);
@@ -114,7 +115,7 @@ function escenas(t, req) {
     `<div class="nodo">${svg(icono, color, 90)}<span class="mono">${titulo}</span></div>`;
   lista.push([`
     <div class="centro">
-      <h2>Entiendes qué pasa entre tu app y <em>internet</em></h2>
+      <h2>Entiendes qué pasa entre tu app e <em>internet</em></h2>
       <div class="flujo">
         ${nodo(fi.FiSmartphone, "#f8fafc", "Tu app")}
         <div class="flecha mono">HTTP · JSON</div>
@@ -196,7 +197,7 @@ function escenas(t, req) {
       ${req
         .map((r, i) => `<div class="req"><span class="mono">0${i + 1}</span><strong>${r}</strong></div>`)
         .join("")}
-      <p class="lead" style="margin-top:50px">Escribe <b style="color:#facc15">“FLUTTER”</b> al WhatsApp<br><b class="mono" style="color:#facc15; font-size:64px">323 280 52 47</b></p>
+      <p class="lead" style="margin-top:50px">Escribe <b style="color:#facc15">“FLUTTER”</b> al <b class="mono" style="color:#facc15; font-size:60px; display:block; margin:8px 0">323 280 52 47</b>y te paso el programa y cómo separar tu cupo.</p>
     </div>`, `.req { display:flex; gap:34px; align-items:baseline; padding:34px 0; border-top:2px solid rgba(255,255,255,0.1); }
              .req:last-of-type { border-bottom:2px solid rgba(255,255,255,0.1); }
              .req span { font-size:36px; color:#10b981; }
@@ -226,29 +227,35 @@ function escenas(t, req) {
 
     // Entradas: cada PNG como clip de DUR s con zoom lento (1.00 -> 1.04)
     const args = ["-y"];
-    pngs.forEach((p) => args.push("-loop", "1", "-t", String(DUR), "-i", p));
+    pngs.forEach((p, i) => args.push("-loop", "1", "-t", String(DURS[i]), "-i", p));
     // Música: archivo propio con MUSICA=ruta, o la pista original generada en musica.js
-    const total0 = (DUR - FADE) * (pngs.length - 1) + DUR;
+    const total0 = DURS.slice(0, pngs.length).reduce((a, b) => a + b, 0) - FADE * (pngs.length - 1);
+    // Momentos de cada cambio de escena (centro del fundido) para el "swoosh"
+    const cortes = [];
+    let acum = 0;
+    for (let i = 0; i < pngs.length - 1; i++) {
+      acum += DURS[i] - FADE;
+      cortes.push(acum + FADE / 2);
+    }
     let musica = process.env.MUSICA;
     if (!musica) {
       musica = path.join(tmp, "musica.wav");
-      fs.writeFileSync(musica, generarMusica(total0));
+      fs.writeFileSync(musica, generarMusica(total0, cortes));
     }
     args.push("-i", musica);
 
-    const frames = DUR * FPS;
     const filtros = pngs.map(
       (_, i) =>
-        `[${i}:v]scale=${W * 2}:${H * 2},zoompan=z='1+0.04*on/${frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=${W}x${H}:fps=${FPS},setsar=1,format=yuv420p[v${i}]`
+        `[${i}:v]scale=${W * 2}:${H * 2},zoompan=z='1+0.04*on/${Math.round(DURS[i] * FPS)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${Math.round(DURS[i] * FPS)}:s=${W}x${H}:fps=${FPS},setsar=1,format=yuv420p[v${i}]`
     );
     let prev = "v0";
     for (let i = 1; i < pngs.length; i++) {
-      const offset = (DUR - FADE) * i;
+      const offset = DURS.slice(0, i).reduce((a, b) => a + b, 0) - FADE * i;
       const out = i === pngs.length - 1 ? "vout" : `x${i}`;
-      filtros.push(`[${prev}][v${i}]xfade=transition=fade:duration=${FADE}:offset=${offset.toFixed(2)}[${out}]`);
+      filtros.push(`[${prev}][v${i}]xfade=transition=fadeblack:duration=${FADE}:offset=${offset.toFixed(2)}[${out}]`);
       prev = out;
     }
-    const total = (DUR - FADE) * (pngs.length - 1) + DUR;
+    const total = total0;
     const out = path.join(OUT, `${t.id}.mp4`);
     args.push(
       "-filter_complex", filtros.join(";"),

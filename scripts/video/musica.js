@@ -24,7 +24,7 @@ const ruido = () => {
   return semilla / 0x3fffffff - 1;
 };
 
-function generar(segundos) {
+function generar(segundos, cortes = []) {
   const n = Math.floor(segundos * SR);
   const L = new Float32Array(n);
   const R = new Float32Array(n);
@@ -85,6 +85,23 @@ function generar(segundos) {
       sumar(i, ruido() * Math.exp(-tOff * 60) * 0.035 * g, 0.2);
       const t24 = (t - BEAT) % (BEAT * 2);
       if (t24 >= 0) sumar(i, ruido() * Math.exp(-t24 * 25) * 0.06 * g, -0.1);
+    }
+  }
+
+  // "Swoosh" suave en cada cambio de escena: ruido que sube y baja en ~0.45 s,
+  // filtrado con un pasa-bajos simple y paneado de izquierda a derecha
+  for (const c of cortes) {
+    const ini = Math.max(0, Math.floor((c - 0.3) * SR));
+    const fin = Math.min(n, Math.floor((c + 0.15) * SR));
+    let lp = 0;
+    for (let i = ini; i < fin; i++) {
+      const x = (i - ini) / (fin - ini); // 0..1
+      const env = Math.sin(Math.PI * x) ** 2;
+      const corte = 0.04 + 0.25 * x; // se abre el filtro: sensación de barrido
+      lp += corte * (ruido() - lp);
+      const v = lp * env * 0.55;
+      L[i] += v * (1 - x);
+      R[i] += v * x;
     }
   }
 
