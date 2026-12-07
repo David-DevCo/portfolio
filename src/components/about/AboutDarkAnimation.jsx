@@ -24,7 +24,7 @@ const About = () => {
               <div className="about-image-wrapper">
                 <img
                   src="img/about/me_2026.jpeg"
-                  alt="David Ramirez, desarrollador de software"
+                  alt="David Murillo, desarrollador de software"
                   className="about-image"
                 />
                 <div className="about-image-overlay"></div>
@@ -64,7 +64,7 @@ const About = () => {
               {/* Description */}
               <div className="about-description">
                 <p className="about-quote">
-                  "Primero, resuelve el problema. Después, escribe tu código."
+                  "Learning, By doing."
                 </p>
                 <p className="about-text">
                   La tecnología tiene el poder de mejorar la vida de todos.
@@ -108,7 +108,7 @@ const About = () => {
                   target="_blank"
                   rel="noreferrer"
                   href="/cv/david_cv.pdf"
-                  download="David_Ramirez_CV.pdf"
+                  download="David_Murillo_CV.pdf"
                 >
                   <i className="fa fa-download"></i>
                   Descargar CV

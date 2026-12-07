@@ -7,7 +7,7 @@ import Header from "../../components/header/Header";
 import { Link } from 'react-router-dom';
 
 const HomeSix = () => {
-  useDocumentTitle("David Ramirez");
+  useDocumentTitle("David Murillo");
   return (
     <div className="home-dark">
 

@@ -9,7 +9,7 @@ import { Link } from 'react-router-dom';
 
 
 const HomeFour = () => {
-  useDocumentTitle("David Ramirez");
+  useDocumentTitle("David Murillo");
   return (
     <div className="home-dark">
       {/* End Header Section */}

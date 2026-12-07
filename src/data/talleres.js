@@ -26,41 +26,62 @@ export const rutas = [
   },
 ];
 
+// Requisitos mínimos para inscribirse (aplican a todos los talleres)
+export const requisitosMinimos = [
+  "Tener 16 años o más",
+  "Portátil propio con mínimo 4 GB de RAM",
+  "Sistema operativo Windows, Linux o macOS",
+];
+
+// true si el taller tiene fechas publicadas y aún no ha terminado
+export const fechasVigentes = (t) =>
+  Boolean(t.fechas) && new Date(t.fechas.fin + "T23:59:59") >= new Date();
+
 export const talleres = [
   {
-    id: "agentes-ia",
+    id: "flutter-agentes-ia",
     numero: "01",
     ruta: "agentes-ia",
-    titulo: "Construir Software con Agentes de IA en Visual Studio Code",
+    fechas: {
+      inicio: "2027-01-04",
+      fin: "2027-01-29",
+      texto: "4 al 29 de enero de 2027",
+    },
+    lugar: "Instituto IDEGO",
+    direccion: "Cl. 16 #40A-40, Villavicencio",
+    horario: "Lunes a viernes, 4 horas diarias",
+    intensidad: "80 horas",
+    titulo: "Creación de Aplicaciones Móviles con Flutter y Agentes de IA",
+    tituloCorto: "Apps móviles con Flutter y agentes de IA",
     enfoque:
-      "Dominio completo de la interfaz de Visual Studio Code y configuración de un equipo de tres agentes que trabajan dentro del proyecto: un orquestador que decide y revisa, un lector que explora el código y un implementador que escribe los cambios.",
+      "Construcción de una app móvil real con Flutter trabajando con un equipo de agentes de IA orquestado desde Visual Studio Code: un orquestador que decide y revisa, un lector que explora el código y un implementador que escribe los cambios.",
     paraQuien:
-      "Desarrolladores que ya programan y usan la IA solo como chat para copiar y pegar, y quieren que los agentes trabajen dentro del proyecto sin perder el control del código.",
-    stack: ["Visual Studio Code", "Claude Code", "Subagentes", "CLAUDE.md"],
+      "Personas que ya programan en cualquier lenguaje y quieren sacar su primera app móvil usando agentes de IA sin perder el control del código. No necesitas experiencia previa en Flutter ni en Dart.",
+    stack: ["Flutter", "Dart", "Visual Studio Code", "Claude Code", "Subagentes", "Git"],
     semanas: [
       {
-        titulo: "Visual Studio Code a Fondo",
+        titulo: "VS Code, Dart y Primeros Widgets",
         contenido:
-          "Toda la interfaz: barra de actividades, explorador, búsqueda global, control de código fuente con Git, depuración (Run and Debug), terminal integrada, paleta de comandos, extensiones, settings, perfiles, workspaces, tasks y atajos de teclado.",
+          "Interfaz de Visual Studio Code, Git y terminal integrada; sintaxis clave de Dart, StatelessWidget / StatefulWidget, layout y navegación. Instalación del agente y reglas del proyecto en CLAUDE.md.",
       },
       {
-        titulo: "El Agente Dentro del Editor",
+        titulo: "Orquestación: Orquestador, Lector e Implementador",
         contenido:
-          "Instalación de la extensión, modos de permiso, cómo darle contexto (archivos, selección, terminal), reglas del proyecto en CLAUDE.md, revisión de cambios en el diff del editor y cuándo detenerlo.",
+          "Definición de cada agente en .claude/agents, herramientas y modelo por rol; delegar pantallas, formularios y listas con un plan cerrado y criterio de aceptación, y revisar el diff antes de aceptarlo.",
       },
       {
-        titulo: "Orquestador, Lector e Implementador",
+        titulo: "Datos, APIs y Estado con Agentes",
         contenido:
-          "Definición de cada agente en .claude/agents: el orquestador conversa, decide y revisa; el lector solo busca y resume con pocos tokens; el implementador ejecuta un plan cerrado sin commits. Herramientas permitidas y modelo por rol (Opus, Haiku, Sonnet) según costo y capacidad.",
+          "Peticiones HTTP, serialización JSON, almacenamiento local y gestión de estado, construidos por el implementador y revisados por el orquestador; cómo detectar y corregir los errores del agente.",
       },
       {
-        titulo: "Flujo Completo y Proyecto",
+        titulo: "Pulido, Pruebas y App en el Celular",
         contenido:
-          "Una funcionalidad de punta a punta con los tres agentes: exploración con el lector, plan con archivos y criterio de aceptación, implementación delegada, revisión del diff por el orquestador, corrección y commits limpios.",
+          "Experiencia en pantalla real, depuración, pruebas básicas, empaquetado de prueba e instalación en un teléfono; presentación del proyecto y del flujo de agentes.",
       },
     ],
     entregable:
-      "Un repositorio con tus agentes configurados (orquestador, lector e implementador) y una funcionalidad construida con ellos, con el historial de commits y una nota de qué revisaste y corregiste a mano.",
+      "Una app móvil en Flutter instalada en tu celular, construida con tu equipo de agentes configurado (orquestador, lector e implementador), con historial de commits y una nota de qué revisaste y corregiste a mano.",
   },
   {
     id: "flutter",

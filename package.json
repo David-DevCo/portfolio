@@ -30,6 +30,13 @@
     "start": "react-scripts --openssl-legacy-provider start",
     "build": "react-scripts --openssl-legacy-provider build",
     "test": "react-scripts test",
+    "postbuild": "node scripts/seo/prerender.js",
+    "og": "node scripts/seo/og-imagen.js",
+    "brochures": "node scripts/brochures/generar.js",
+    "flyers": "node scripts/flyers/generar.js",
+    "video": "node scripts/video/generar.js",
+    "facebook": "node scripts/facebook/generar.js",
+    "campana-1": "node scripts/facebook/campana-1.js",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

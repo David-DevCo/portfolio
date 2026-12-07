@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /planes
+
+Sitemap: https://codejar.me/sitemap.xml

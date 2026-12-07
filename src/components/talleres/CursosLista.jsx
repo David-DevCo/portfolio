@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useHistory, useLocation } from "react-router-dom";
-import { rutas, talleres } from "../../data/talleres";
+import { rutas, talleres, fechasVigentes } from "../../data/talleres";
 import { IconoTaller } from "./iconos";
 
 const contar = (rutaId) => talleres.filter((t) => t.ruta === rutaId).length;
@@ -69,6 +69,12 @@ const CursosLista = ({ conFiltro = false }) => {
                   </span>
                   <span className="tl-enfoque">{t.enfoque}</span>
                   <span className="tl-stack">{t.stack.join(", ")}</span>
+                  {fechasVigentes(t) && (
+                    <span className="tl-fecha tl-mono">
+                      Primer grupo · {t.fechas.texto}
+                      {t.lugar ? ` · ${t.lugar}` : ""}
+                    </span>
+                  )}
                 </span>
                 <span className="tl-ver">Ver curso →</span>
               </Link>

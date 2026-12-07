@@ -1,6 +1,9 @@
 import React from "react";
 import { VideoTag } from "react-video-tag";
 import { Link } from 'react-router-dom';
+import { talleres, fechasVigentes } from '../../data/talleres';
+
+const proximo = talleres.find(fechasVigentes);
 
 const Slider = () => {
   return (
@@ -35,8 +38,14 @@ const Slider = () => {
         <h2>Crear software en la era de la IA</h2>
         
         <p>
-          Talleres intensivos de 4 semanas, independientes entre sí: desarrollo de software con agentes de IA, apps móviles, web, nube con AWS y GCP, datos, ciberseguridad, bases de datos y más.
+          Talleres intensivos de 4 semanas, independientes entre sí: apps móviles con Flutter y agentes de IA, web, nube con AWS y GCP, datos, ciberseguridad, bases de datos y más.
         </p>
+
+        {proximo && (
+          <Link to={`/cursos/${proximo.id}`} className="hero-proximo">
+            Primer taller: <strong>{proximo.tituloCorto || proximo.titulo}</strong> · {proximo.fechas.texto}{proximo.lugar ? ` · ${proximo.lugar}` : ""} →
+          </Link>
+        )}
 
         <div className="hero-actions-video">
           <Link to="/cursos" className="btn-primary-green">Ver cursos</Link>

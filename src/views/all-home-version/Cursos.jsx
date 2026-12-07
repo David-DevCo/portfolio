@@ -1,7 +1,8 @@
 import React from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/FooterAnimation";
-import useDocumentTitle from "../../components/useDocumentTitle";
+import useSeo from "../../components/useSeo";
+import { seoCursos } from "../../data/seo";
 import { FloatingWhatsApp } from "react-floating-whatsapp-button";
 import "react-floating-whatsapp-button/dist/index.css";
 import CursosLista from "../../components/talleres/CursosLista";
@@ -25,7 +26,7 @@ const semanasTipo = [
 
 
 const Cursos = () => {
-  useDocumentTitle("Cursos - David Ramirez");
+  useSeo(seoCursos);
 
   return (
     <div className="home-dark">
@@ -35,7 +36,7 @@ const Cursos = () => {
         <section className="tl-intro">
           <div className="tl-intro-top">
             <div className="tl-intro-text">
-              <p className="tl-label">Talleres · David Ramirez</p>
+              <p className="tl-label">Talleres · David Murillo</p>
               <h1>Crear software en la era de la IA</h1>
               <p className="tl-subtitulo">Talleres intensivos de 4 semanas</p>
               <p>
@@ -93,7 +94,7 @@ const Cursos = () => {
         zIndex="1"
         phone="+573232805247"
         popupMessage="Hola, quiero información sobre los talleres"
-        accountName="David Ramirez"
+        accountName="David Murillo"
       />
 
       <Footer />

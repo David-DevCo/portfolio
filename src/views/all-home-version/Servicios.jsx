@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/FooterAnimation";
-import useDocumentTitle from "../../components/useDocumentTitle";
+import useSeo from "../../components/useSeo";
+import { seoServicios } from "../../data/seo";
 import { FloatingWhatsApp } from "react-floating-whatsapp-button";
 import "react-floating-whatsapp-button/dist/index.css";
 import ListaExperiencias from "../../components/talleres/ListaExperiencias";
@@ -17,7 +18,7 @@ const datos = [
 ];
 
 const Servicios = () => {
-  useDocumentTitle("Desarrollo de software a la medida en Villavicencio - CodeJar");
+  useSeo(seoServicios);
 
   return (
     <div className="home-dark">
@@ -90,7 +91,7 @@ const Servicios = () => {
             <h2>Experiencia detrás de CodeJar</h2>
           </div>
           <p className="tl-proyectos-intro">
-            CodeJar lo dirige David Ramirez, desarrollador de software senior.
+            CodeJar lo dirige David Murillo, desarrollador de software senior.
             Estas son empresas y plataformas en las que ha trabajado y que hoy
             funcionan en producción.
           </p>
@@ -115,7 +116,7 @@ const Servicios = () => {
         zIndex="1"
         phone="+573232805247"
         popupMessage="Hola, quiero cotizar un proyecto de software"
-        accountName="David Ramirez"
+        accountName="David Murillo"
       />
 
       <Footer />

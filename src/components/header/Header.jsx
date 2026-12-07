@@ -69,7 +69,7 @@ const Header = () => {
           <div className="header-cta">
             <a
               href="/cv/david_cv.pdf"
-              download="David_Ramirez_CV.pdf"
+              download="David_Murillo_CV.pdf"
               className="header-btn-download"
             >
               <i className="fa fa-download"></i>
@@ -134,7 +134,7 @@ const Header = () => {
             <div className="mobile-menu-divider"></div>
             <a
               href="/cv/david_cv.pdf"
-              download="David_Ramirez_CV.pdf"
+              download="David_Murillo_CV.pdf"
               className="mobile-btn-download"
               onClick={closeMenu}
             >

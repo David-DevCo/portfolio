@@ -2,10 +2,11 @@ import React from "react";
 import { Link, Redirect, useParams } from "react-router-dom";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/FooterAnimation";
-import useDocumentTitle from "../../components/useDocumentTitle";
+import useSeo from "../../components/useSeo";
+import { seoCurso, seoCursos } from "../../data/seo";
 import { FloatingWhatsApp } from "react-floating-whatsapp-button";
 import "react-floating-whatsapp-button/dist/index.css";
-import { rutas, talleres } from "../../data/talleres";
+import { rutas, talleres, fechasVigentes, requisitosMinimos } from "../../data/talleres";
 import CallbackForm from "../../components/talleres/CallbackForm";
 import Instructor from "../../components/talleres/Instructor";
 import { IconoTaller } from "../../components/talleres/iconos";
@@ -13,15 +14,19 @@ import { IconoTaller } from "../../components/talleres/iconos";
 const CursoDetalle = () => {
   const { id } = useParams();
   const t = talleres.find((x) => x.id === id);
-  useDocumentTitle(t ? `${t.titulo} - David Ramirez` : "Cursos - David Ramirez");
+  useSeo(t ? seoCurso(t) : seoCursos);
 
   if (!t) return <Redirect to="/cursos" />;
 
   const ruta = rutas.find((r) => r.id === t.ruta);
+  const conFechas = fechasVigentes(t);
   const datos = [
-    ["Duración", "4 semanas"],
+    ...(conFechas ? [["Fechas", t.fechas.texto]] : []),
+    ...(t.lugar ? [["Lugar", t.direccion ? `${t.lugar} · ${t.direccion}` : t.lugar]] : []),
+    ...(t.horario ? [["Horario", t.horario]] : []),
+    ["Duración", t.intensidad ? `4 semanas · ${t.intensidad}` : "4 semanas"],
     ["Formato", "Sesiones prácticas + entrega semanal"],
-    ["Requisitos", "Independiente, no necesitas otro taller antes"],
+    ["Otros talleres", "Independiente, no necesitas otro antes"],
     ["Stack", t.stack.join(", ")],
   ];
 
@@ -38,6 +43,7 @@ const CursoDetalle = () => {
           <p className="tl-label">
             Taller {t.numero}
             {ruta ? ` · ${ruta.titulo}` : ""}
+            {conFechas ? " · Primer grupo" : ""}
           </p>
           <div className="tl-detalle-titulo">
             <IconoTaller id={t.id} className="tl-icono tl-icono-lg" />
@@ -52,6 +58,15 @@ const CursoDetalle = () => {
               </div>
             ))}
           </dl>
+          <p className="tl-descarga">
+            <a
+              className="tl-link"
+              href={"/brochures/" + t.id + ".pdf"}
+              download={"CodeJar - " + t.titulo + ".pdf"}
+            >
+              Descargar brochure (PDF) ↓
+            </a>
+          </p>
         </header>
 
         <div className="tl-detalle-grid">
@@ -72,6 +87,12 @@ const CursoDetalle = () => {
             </ol>
             <h2>Entregable final</h2>
             <p className="tl-entregable">{t.entregable}</p>
+            <h2>Requisitos mínimos</h2>
+            <ul className="tl-requisitos">
+              {requisitosMinimos.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
           </div>
           <aside className="tl-detalle-side">
             <h3>Pide información de este curso</h3>
@@ -102,7 +123,7 @@ const CursoDetalle = () => {
         zIndex="1"
         phone="+573232805247"
         popupMessage={`Hola, quiero información sobre ${t.titulo}`}
-        accountName="David Ramirez"
+        accountName="David Murillo"
       />
 
       <Footer />

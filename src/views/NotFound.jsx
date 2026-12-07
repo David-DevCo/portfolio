@@ -1,10 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/footer/Footer";
-import useDocumentTitle from "../components/useDocumentTitle";
+import useSeo from "../components/useSeo";
 
 const NotFound = () => {
-  useDocumentTitle("Página no encontrada - David Ramirez");
+  useSeo({ titulo: "Página no encontrada | CodeJar", ruta: "/", noindex: true });
   return (
     <>
       <section className="error-page-wrapper">

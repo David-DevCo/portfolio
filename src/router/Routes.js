@@ -15,6 +15,7 @@ const Routes = () => {
         <ScrollTopBehaviour />
         <Switch>
           <Route exact path="/" component={Inicio} />
+          <Redirect from="/cursos/agentes-ia" to="/cursos/flutter-agentes-ia" />
           <Route path="/cursos/:id" component={CursoDetalle} />
           <Route exact path="/cursos" component={Cursos} />
           <Route path="/servicios" component={Servicios} />

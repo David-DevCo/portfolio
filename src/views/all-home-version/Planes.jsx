@@ -1,6 +1,6 @@
 import React from "react";
 import Footer from "../../components/footer/FooterAnimation";
-import useDocumentTitle from "../../components/useDocumentTitle";
+import useSeo from "../../components/useSeo";
 import { FloatingWhatsApp } from 'react-floating-whatsapp-button';
 import 'react-floating-whatsapp-button/dist/index.css';
 
@@ -14,7 +14,7 @@ const tecnologias = [
 ];
 
 const Planes = () => {
-  useDocumentTitle("David Ramirez - Planes");
+  useSeo({ titulo: "Planes | CodeJar", ruta: "/planes", noindex: true });
 
   return (
     <div className="home-dark">

@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 
 
 const HomeOne = () => {
-  useDocumentTitle("David Ramirez");
+  useDocumentTitle("David Murillo");
   return (
     <>
       <div className="home-dark">

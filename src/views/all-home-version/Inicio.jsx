@@ -6,34 +6,20 @@ import Skills from "../../components/skills/SkillsAnimation";
 import ExperienciasCarrusel from "../../components/portfolio/ExperienciasCarrusel";
 import { Link } from "react-router-dom";
 import { servicios } from "../../data/servicios";
-import CursosLista from "../../components/talleres/CursosLista";
 import Footer from "../../components/footer/FooterAnimation";
-import useDocumentTitle from "../../components/useDocumentTitle";
+import useSeo from "../../components/useSeo";
+import { seoInicio } from "../../data/seo";
 import { FloatingWhatsApp } from "react-floating-whatsapp-button";
 import "react-floating-whatsapp-button/dist/index.css";
 
 const HomeFour = () => {
-  useDocumentTitle("David Ramirez - @CodeJar");
+  useSeo(seoInicio);
   return (
     <div className="home-dark">
       <Header />
 
       {/* Hero Section */}
       <Slider />
-
-      {/* Cursos */}
-      <section id="cursos" className="talleres-page tl-home-cursos">
-        <div className="tl-home-head">
-          <div>
-            <p className="tl-label">Cursos</p>
-            <h2>Talleres de 4 semanas</h2>
-          </div>
-          <Link to="/cursos" className="tl-link">
-            Ver todos y pedir información →
-          </Link>
-        </div>
-        <CursosLista />
-      </section>
 
       {/* Servicios */}
       <section id="servicios" className="talleres-page tl-home-cursos tl-home-servicios">
@@ -82,7 +68,7 @@ const HomeFour = () => {
         zIndex="1"
         phone="+573232805247"
         popupMessage="Hola! Como puedo ayudarte?"
-        accountName="David Ramirez"
+        accountName="David Murillo"
       />
 
       {/* Footer */}

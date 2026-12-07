@@ -39,7 +39,7 @@ const Footer = () => {
               target="_blank"
               rel="noreferrer"
             >
-              David Ramirez 
+              David Murillo 
             </a>{" "}
             Software Architect
           </p>

@@ -4,7 +4,6 @@ import {
   SiLaravel,
   SiPython,
   SiFlutter,
-  SiVisualstudiocode,
 } from "react-icons/si";
 
 // Un ícono por taller (id de src/data/talleres.js)
@@ -17,7 +16,7 @@ export const iconos = {
   ciberseguridad: FiShield,
   flutter: SiFlutter,
   cloud: FiCloud,
-  "agentes-ia": SiVisualstudiocode,
+  "flutter-agentes-ia": SiFlutter,
 };
 
 export const IconoTaller = ({ id, className = "tl-icono" }) => {

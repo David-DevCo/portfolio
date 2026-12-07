@@ -66,6 +66,10 @@ $tl-mono: "JetBrains Mono", ui-monospace, monospace;
     }
   }
 
+  .tl-descarga {
+    margin-top: 18px;
+  }
+
   // Intro
   .tl-intro {
     padding-bottom: 56px;
@@ -785,4 +789,49 @@ main [id] {
 .talleres-page .tl-proyectos-intro {
   max-width: 640px;
   margin: 16px 0 24px;
+}
+
+.talleres-page .tl-fecha {
+  margin-top: 6px;
+  font-size: 12px;
+  color: $brand-green;
+}
+
+// Aviso del primer taller en el hero del inicio
+.hero-video-content .hero-proximo {
+  display: inline-block;
+  margin: -15px 0 30px;
+  padding-bottom: 2px;
+  font-size: 0.95rem;
+  color: $text-secondary;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.4);
+
+  strong {
+    color: $brand-green;
+    font-weight: 600;
+  }
+  &:hover {
+    color: $text-primary;
+    border-bottom-color: $brand-green;
+  }
+}
+
+.talleres-page .tl-requisitos {
+  li {
+    position: relative;
+    padding: 10px 0 10px 22px;
+    border-top: $tl-line;
+    color: $text-primary;
+    &:last-child {
+      border-bottom: $tl-line;
+    }
+    &::before {
+      content: "›";
+      position: absolute;
+      left: 4px;
+      color: $brand-green;
+      font-weight: 700;
+    }
+  }
 }
