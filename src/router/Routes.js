@@ -1,5 +1,6 @@
 import React from "react";
 import CursoDetalle from "../views/all-home-version/CursoDetalle";
+import CursoBrochure from "../views/all-home-version/CursoBrochure";
 import Cursos from "../views/all-home-version/Cursos";
 import Inicio from "../views/all-home-version/Inicio";
 import Planes from "../views/all-home-version/Planes";
@@ -15,16 +16,20 @@ const Routes = () => {
         <ScrollTopBehaviour />
         <Switch>
           <Route exact path="/" component={Inicio} />
-          <Redirect from="/cursos/agentes-ia" to="/cursos/flutter-agentes-ia" />
+          <Redirect exact from="/cursos/flutter-agentes-ia" to="/cursos/flutter-firebase-mvp" />
+          <Redirect exact from="/cursos/agentes-ia" to="/cursos/flutter-firebase-mvp" />
+          <Redirect exact from="/cursos/flutter" to="/cursos/flutter-firebase-mvp" />
+          <Redirect exact from="/cursos/web-js" to="/cursos/fullstack-js" />
+          <Route exact path="/cursos/:id/brochure" component={CursoBrochure} />
           <Route path="/cursos/:id" component={CursoDetalle} />
           <Route exact path="/cursos" component={Cursos} />
           <Route path="/servicios" component={Servicios} />
           <Route path="/planes" component={Planes} />
-          <Redirect from="/front-end" to="/cursos/web-js" />
-          <Redirect from="/back-end" to="/cursos/web-js" />
-          <Redirect from="/bases-de-datos" to="/cursos/bases-de-datos" />
-          <Redirect from="/apps" to="/cursos/flutter" />
-          <Redirect from="/arquitectura-de-software" to="/cursos/poo" />
+          <Redirect from="/front-end" to="/cursos/fullstack-js" />
+          <Redirect from="/back-end" to="/cursos/fullstack-js" />
+          <Redirect from="/bases-de-datos" to="/cursos" />
+          <Redirect from="/apps" to="/cursos/flutter-firebase-mvp" />
+          <Redirect from="/arquitectura-de-software" to="/cursos" />
           <Redirect from="/como-crear-proyecto-web" to="/cursos" />
           <Route component={NotFound} />
         </Switch>

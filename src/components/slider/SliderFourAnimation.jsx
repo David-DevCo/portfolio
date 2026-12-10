@@ -1,9 +1,9 @@
 import React from "react";
 import { VideoTag } from "react-video-tag";
 import { Link } from 'react-router-dom';
-import { talleres, fechasVigentes } from '../../data/talleres';
+import { talleresActivos, fechasVigentes } from '../../data/talleres';
 
-const proximo = talleres.find(fechasVigentes);
+const proximo = talleresActivos.find(fechasVigentes);
 
 const Slider = () => {
   return (
@@ -38,12 +38,16 @@ const Slider = () => {
         <h2>Crear software en la era de la IA</h2>
         
         <p>
-          Talleres intensivos de 4 semanas, independientes entre sí: apps móviles con Flutter y agentes de IA, web, nube con AWS y GCP, datos, ciberseguridad, bases de datos y más.
+          Talleres de 4 semanas para construir y operar por tu cuenta: Web Full Stack con JavaScript y Apps Móviles MVP con Flutter y Firebase. Bases reales + IA donde suma.
         </p>
 
-        {proximo && (
+        {proximo ? (
           <Link to={`/cursos/${proximo.id}`} className="hero-proximo">
             Primer taller: <strong>{proximo.tituloCorto || proximo.titulo}</strong> · {proximo.fechas.texto}{proximo.lugar ? ` · ${proximo.lugar}` : ""} →
+          </Link>
+        ) : (
+          <Link to="/cursos" className="hero-proximo">
+            Pre-inscripciones abiertas · Web Full Stack y Apps MVP · Mañana o noche →
           </Link>
         )}
 

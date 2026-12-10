@@ -37,6 +37,8 @@
     "video": "node scripts/video/generar.js",
     "facebook": "node scripts/facebook/generar.js",
     "campana-1": "node scripts/facebook/campana-1.js",
+    "campana-2": "node scripts/facebook/campana-2.js",
+    "campana-2-lima": "node scripts/facebook/campana-2-lima.js",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

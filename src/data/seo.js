@@ -6,14 +6,14 @@ export const OG_IMAGEN = "/img/og/codejar.png";
 export const seoInicio = {
   titulo: "CodeJar · Cursos de programación y desarrollo de software en Villavicencio",
   descripcion:
-    "Talleres intensivos de 4 semanas (Flutter y agentes de IA, web, nube, datos) y desarrollo de software a la medida en Villavicencio, Meta.",
+    "Talleres de 4 semanas (Web Full Stack y Apps Móviles MVP con Flutter) y desarrollo de software a la medida en Villavicencio, Meta.",
   ruta: "/",
 };
 
 export const seoCursos = {
   titulo: "Cursos de programación en Villavicencio · Talleres de 4 semanas | CodeJar",
   descripcion:
-    "Talleres prácticos de 4 semanas en Villavicencio: Flutter y agentes de IA, desarrollo web, bases de datos, nube, análisis de datos y ciberseguridad.",
+    "Construye y opera como una One Person Company: talleres de 4 semanas en Villavicencio de Web Full Stack y Apps Móviles MVP. Mañana o noche.",
   ruta: "/cursos",
 };
 
@@ -41,6 +41,13 @@ export const seoCurso = (t) => {
     ruta: `/cursos/${t.id}`,
   };
 };
+
+export const seoBrochure = (t) => ({
+  titulo: `Brochure · ${t.titulo} | CodeJar`,
+  descripcion: recortar(t.enfoque, 155),
+  ruta: `/cursos/${t.id}/brochure`,
+  noindex: true,
+});
 
 export const jsonLdCurso = (t, requisitos) => {
   const curso = {

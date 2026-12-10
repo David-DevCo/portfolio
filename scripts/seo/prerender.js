@@ -26,6 +26,7 @@ function reemplazar(html, regex, nueva, nombre) {
 }
 
 function pagina(plantilla, SITIO, seo, extraHead = "") {
+  if (seo.noindex) extraHead += '<meta name="robots" content="noindex"/>';
   const url = SITIO + seo.ruta;
   let h = plantilla;
   h = reemplazar(h, /<title>[^<]*<\/title>/, `<title>${esc(seo.titulo)}</title>`, "title");
@@ -53,8 +54,8 @@ function escribir(ruta, html) {
   const indice = path.join(BUILD, "index.html");
   if (!fs.existsSync(indice)) throw new Error("prerender: build/index.html no existe; corre npm run build");
   const plantilla = fs.readFileSync(indice, "utf8");
-  const { talleres, requisitosMinimos } = await cargar("talleres.js");
-  const { SITIO, seoCursos, seoServicios, seoCurso, jsonLdCurso } = await cargar("seo.js");
+  const { talleresActivos: talleres, requisitosMinimos } = await cargar("talleres.js");
+  const { SITIO, seoCursos, seoServicios, seoCurso, seoBrochure, jsonLdCurso } = await cargar("seo.js");
 
   const generadas = [];
   escribir("cursos", pagina(plantilla, SITIO, seoCursos));
@@ -76,11 +77,14 @@ function escribir(ruta, html) {
     const extra = ldScript(jsonLdCurso(t, requisitosMinimos)) + ldScript(migas);
     escribir(path.join("cursos", t.id), pagina(plantilla, SITIO, seo, extra));
     generadas.push(seo.ruta);
+    const sb = seoBrochure(t);
+    escribir(path.join("cursos", t.id, "brochure"), pagina(plantilla, SITIO, sb));
+    generadas.push(sb.ruta);
   }
 
   const hoy = new Date().toISOString().slice(0, 10);
-  const prioridad = (r) => (r === "/" ? "1.0" : r === "/cursos" || r === "/cursos/flutter-agentes-ia" ? "0.9" : "0.8");
-  const orden = ["/", "/cursos", "/servicios", ...generadas.filter((r) => r.startsWith("/cursos/"))];
+  const prioridad = (r) => (r === "/" ? "1.0" : r === "/cursos" || r === "/cursos/fullstack-js" || r === "/cursos/flutter-firebase-mvp" ? "0.9" : "0.8");
+  const orden = ["/", "/cursos", "/servicios", ...generadas.filter((r) => r.startsWith("/cursos/") && !r.endsWith("/brochure"))];
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     orden

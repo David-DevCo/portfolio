@@ -10,6 +10,7 @@ const educationData = [
     year: "2015",
     title: "Técnico en Programación de Software",
     institution: "SENA | Bogotá",
+    certificado: "/certificados/sena.pdf",
   },
 ];
 
@@ -93,6 +94,17 @@ const Skills = () => {
                 <div className="timeline-content">
                   <h4>{edu.title}</h4>
                   <p>{edu.institution}</p>
+                  {edu.certificado && (
+                    <a
+                      className="timeline-cert"
+                      href={edu.certificado}
+                      download
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Descargar certificado (PDF) ↓
+                    </a>
+                  )}
                 </div>
               </li>
             ))}

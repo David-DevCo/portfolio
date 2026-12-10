@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>{{eyebrow}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{{css}}}">
+<style>
+/* Una sola plantilla. Clases de <body>: layout (v-geo | v-bento | v-split) + formato (facebook | tiktok). */
+html, body { width: {{ancho}}px; height: {{alto}}px; overflow: hidden; background: var(--lima); }
+body { position: relative; }
+.lay { display: none; position: absolute; inset: 0; z-index: 1; }
+body.v-geo .lay.geo, body.v-bento .lay.bento-l, body.v-split .lay.split-l { display: flex; }
+
+/* Zonas seguras: arriba/abajo/derecha libres en TikTok (los bloques decorativos sí pueden entrar) */
+body.facebook { --pt: 72px; --pb: 72px; --pr: 300px; --pl: 72px; }
+body.tiktok   { --pt: 160px; --pb: 420px; --pr: 300px; --pl: 72px; }
+body.v-bento.facebook, body.v-bento.tiktok { --pr: 180px; }
+
+.eyebrow { font-size: 28px; }
+.titular { font-size: var(--fs, 142px); line-height: 1.02; }
+.tiktok .titular { font-size: var(--fs, 156px); }
+.titular em { font-style: normal; color: var(--lima); padding: 0 0.1em; background: linear-gradient(var(--tinta), var(--tinta)) 0 60% / 100% 74% no-repeat; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.meta { font-size: 22px; }
+.cta { font-size: 38px; }
+.marca { font-size: 38px; }
+
+/* Geométrico */
+.lay.geo { flex-direction: column; padding: var(--pt) var(--pr) var(--pb) var(--pl); }
+.geo .titular { margin-top: 40px; }
+.geo .pie { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
+.tiktok .geo .titular { margin-top: 56px; }
+
+/* Bento */
+.lay.bento-l { flex-direction: column; padding: var(--pt) var(--pr) var(--pb) var(--pl); }
+.bento-l .titular { font-size: 128px; margin-top: 36px; }
+.tiktok .bento-l .titular { font-size: 150px; }
+.bento-l .bento { --cols: 2; --gap: 22px; --pad: 30px 34px; --radio: 30px; margin-top: auto; }
+.tiktok .bento-l .bento { --gap: 26px; --pad: 38px 40px; }
+.bento-l .bento > * { border-width: 3px; background: rgba(255,255,255,.5); }
+.bento-l .bento > .oscura { background: var(--tinta); }
+.bento-l .k { font-family: var(--f-mono); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+.bento-l .v { font-family: var(--f-titular); font-weight: 900; text-transform: uppercase; font-size: 58px; line-height: 1; margin-top: 8px; white-space: nowrap; }
+.bento-l .curso { display: flex; align-items: center; gap: 28px; }
+.bento-l .curso .ic { flex: none; width: 92px; height: 92px; border-radius: 24px; background: var(--tinta); display: flex; align-items: center; justify-content: center; }
+.bento-l .curso .ic svg { width: 54px; height: 54px; }
+.bento-l .curso .v { margin-top: 4px; }
+.bento-l .pie { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.tiktok .bento-l .pie { margin-top: 36px; }
+
+/* Split */
+.lay.split-l { padding: 0; }
+.split-l .split { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.split-l .split.vertical { grid-template-columns: minmax(0, 1fr); }
+.split-l .split > * { padding: var(--pt) 56px var(--pb) 64px; display: flex; flex-direction: column; }
+.split-l .titular { font-size: 104px; margin-top: 36px; }
+.split-l .cta { font-size: 32px; padding: .7em 1.2em; align-self: flex-start; margin-top: auto; }
+.split-l .marca { font-size: 34px; margin-top: 28px; }
+.split-l .dash { gap: 18px; justify-content: center; }
+.split-l .split > .dash { padding-left: 48px; padding-right: 40px; }
+.dash .tarj { background: #0f2a1c; border: 2px solid #1f4a34; border-radius: 22px; padding: 22px 26px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 16px; }
+.dash .k { font-family: var(--f-mono); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: .08em; color: var(--lima); }
+.dash .n { font-family: var(--f-titular); font-weight: 900; font-size: 52px; line-height: 1; color: #fff; text-align: right; grid-row: span 2; align-self: center; }
+.dash .barras { display: flex; align-items: flex-end; gap: 8px; height: 46px; }
+.dash .barras i { display: block; width: 18px; background: var(--esmeralda); border-radius: 4px 4px 0 0; }
+.dash .barras i:last-child { background: var(--lima); }
+.dash .ok { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; background: var(--esmeralda); color: var(--tinta); font-family: var(--f-mono); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: .06em; padding: 10px 20px; border-radius: 999px; }
+.dash .ok svg { width: 26px; height: 26px; }
+.dash .anos { margin-top: 14px; font-family: var(--f-titular); font-weight: 900; font-size: 54px; line-height: 1; text-transform: uppercase; color: var(--lima); }
+.tiktok.v-split .split { grid-template-rows: 960px 960px; }
+.tiktok.v-split .split > * { padding-right: 190px; padding-left: 72px; }
+.tiktok.v-split .split > :first-child { padding-top: 160px; padding-bottom: 56px; }
+.tiktok.v-split .split > :last-child { justify-content: flex-start; padding-top: 110px; padding-bottom: 420px; }
+.tiktok .split-l .titular { font-size: 150px; }
+.tiktok .split-l .cta { margin-top: auto; font-size: 38px; }
+.tiktok .dash .n { font-size: 62px; }
+.tiktok .dash .tarj { padding: 22px 30px; }
+</style></head>
+<body class="{{layout}} {{formato}}" style="{{estilo}}">
+
+<div class="bloques">{{{bloques}}}</div>
+
+<!-- Geométrico -->
+<section class="lay geo">
+  <div class="eyebrow">{{eyebrow}}</div>
+  <h1 class="titular">{{{titular}}}</h1>
+  <div class="pie">
+    <div class="meta">{{meta}}</div>
+    <a class="cta">{{cta}}</a>
+    <div class="marca">&lt;<span>Code</span>Jar/&gt;</div>
+  </div>
+</section>
+
+<!-- Bento -->
+<section class="lay bento-l">
+  <div class="eyebrow">{{eyebrow}}</div>
+  <h1 class="titular">{{{titular}}}</h1>
+  <div class="bento">
+    <div class="ancha curso"><div class="ic">{{{icono}}}</div><div><div class="k">Taller</div><div class="v">{{curso}}</div></div></div>
+    <div class="oscura"><div class="k">Duración</div><div class="v">4 semanas<br>80 horas</div></div>
+    <div><div class="k">Jornadas</div><div class="v">{{{jornadas}}}</div></div>
+  </div>
+  <div class="pie"><a class="cta">{{cta}}</a><div class="marca">&lt;<span>Code</span>Jar/&gt;</div></div>
+</section>
+
+<!-- Split -->
+<section class="lay split-l">
+  <div class="split {{vertical}}">
+    <div>
+      <div class="eyebrow">{{eyebrow}}</div>
+      <h1 class="titular">{{{titular}}}</h1>
+      <a class="cta">{{cta}}</a>
+      <div class="marca">&lt;<span>Code</span>Jar/&gt;</div>
+    </div>
+    <div class="dash">{{{tablero}}}</div>
+  </div>
+</section>
+
+</body></html>

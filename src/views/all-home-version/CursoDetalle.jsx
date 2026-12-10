@@ -6,14 +6,15 @@ import useSeo from "../../components/useSeo";
 import { seoCurso, seoCursos } from "../../data/seo";
 import { FloatingWhatsApp } from "react-floating-whatsapp-button";
 import "react-floating-whatsapp-button/dist/index.css";
-import { rutas, talleres, fechasVigentes, requisitosMinimos } from "../../data/talleres";
+import { rutas, talleres, talleresActivos, fechasVigentes, requisitosMinimos } from "../../data/talleres";
 import CallbackForm from "../../components/talleres/CallbackForm";
 import Instructor from "../../components/talleres/Instructor";
 import { IconoTaller } from "../../components/talleres/iconos";
 
 const CursoDetalle = () => {
   const { id } = useParams();
-  const t = talleres.find((x) => x.id === id);
+  const found = talleres.find((x) => x.id === id);
+  const t = found && found.activo ? found : null;
   useSeo(t ? seoCurso(t) : seoCursos);
 
   if (!t) return <Redirect to="/cursos" />;
@@ -66,6 +67,15 @@ const CursoDetalle = () => {
             >
               Descargar brochure (PDF) ↓
             </a>
+            {" · "}
+            <a
+              className="tl-link"
+              href={"/cursos/" + t.id + "/brochure"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver brochure ↗
+            </a>
           </p>
         </header>
 
@@ -103,7 +113,7 @@ const CursoDetalle = () => {
         <section className="tl-otros">
           <h2>Otros cursos</h2>
           <ul>
-            {talleres
+            {talleresActivos
               .filter((x) => x.id !== t.id)
               .map((x) => (
                 <li key={x.id}>

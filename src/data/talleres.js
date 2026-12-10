@@ -1,52 +1,106 @@
 export const rutas = [
+  { id: "desarrollo-web", activa: true, numero: "1", titulo: "Desarrollo Web Full Stack" },
+  { id: "aplicaciones-mvp", activa: true, numero: "2", titulo: "Apps Móviles MVP con Flutter" },
   {
     id: "agentes-ia",
+    activa: false,
     numero: "1",
     titulo: "Desarrollo de Software con agentes de IA",
   },
   {
     id: "aplicaciones",
+    activa: false,
     numero: "2",
     titulo: "Desarrollo de aplicaciones",
   },
   {
     id: "nube",
+    activa: false,
     numero: "3",
     titulo: "Nube",
   },
   {
     id: "datos-seguridad",
+    activa: false,
     numero: "4",
     titulo: "Datos y seguridad",
   },
   {
     id: "fundamentos",
+    activa: false,
     numero: "5",
     titulo: "Fundamentos y backend",
   },
 ];
 
-// Requisitos mínimos para inscribirse (aplican a todos los talleres)
 export const requisitosMinimos = [
   "Tener 16 años o más",
   "Portátil propio: mínimo 4 GB de RAM (recomendado 8 GB)",
   "Sistema operativo Windows, Linux o macOS",
 ];
 
-// true si el taller tiene fechas publicadas y aún no ha terminado
+// Horarios disponibles sujetos a demanda y conformación de grupo
+export const horariosDisponibles = [
+  { id: "manana", titulo: "Jornada Mañana", horario: "Lunes a viernes, 8:00 a. m. – 12:00 p. m.", intensidad: "80 horas (4 semanas)" },
+  { id: "noche", titulo: "Jornada Noche", horario: "Lunes a viernes, 6:00 p. m. – 10:00 p. m.", intensidad: "80 horas (4 semanas)" },
+];
+
 export const fechasVigentes = (t) =>
   Boolean(t.fechas) && new Date(t.fechas.fin + "T23:59:59") >= new Date();
 
 export const talleres = [
   {
+    id: "fullstack-js",
+    numero: "01",
+    ruta: "desarrollo-web",
+    fechas: null, // Se asigna según demanda de horario (8am-12pm o 6pm-10pm)
+    activo: true,
+    lugar: "Instituto IDEGO",
+    direccion: "Cl. 16 #40A-40, Villavicencio",
+    horario: "Lunes a viernes, 4 horas diarias (8:00 a. m. – 12:00 p. m. o 6:00 p. m. – 10:00 p. m.)",
+    intensidad: "80 horas",
+    titulo: "Desarrollo Web Full Stack desde Cero con JavaScript",
+    tituloCorto: "Web Full Stack con JavaScript",
+    enfoque: "Construcción paso a paso de un sistema web completo usando JavaScript de punta a punta: lógica de programación, protocolo HTTP (Request/Response), asincronía (async/await), API REST en Node.js/Express, base de datos SQL e interfaz web conectada.",
+    paraQuien: "No necesitas experiencia previa en programación; empezamos por la lógica. Es para quienes quieren dejar los tutoriales sueltos, entender cómo se construye, conecta y depura un sistema web real desde cero, y poder construir y operar por su cuenta sus propias herramientas.",
+    stack: ["JavaScript", "Node.js", "Express", "SQL", "HTTP / JSON", "HTML / CSS", "Git"],
+    semanas: [
+      { titulo: "Lógica en JavaScript y Servidor HTTP a Mano", contenido: "Estructuras de control, colecciones, asincronía (async/await con try/catch) y creación de un servidor HTTP nativo en Node.js entendiendo Request, Response, headers, códigos de estado y diagnóstico básico por capas (Modelo OSI)." },
+      { titulo: "API REST y Base de Datos Real", contenido: "Rutas y controladores con Express, validaciones, modelado de tablas en SQL, consultas esenciales y persistencia real de datos." },
+      { titulo: "Interfaz Web en JavaScript Conectada al Sistema", contenido: "Manipulación del DOM, gestión de estado en pantalla, consumo de la API con fetch y seguimiento completo del flujo desde el clic hasta la base de datos." },
+      { titulo: "Seguridad Básica, Variables de Entorno y Despliegue", contenido: "Configuración con .env, HTTPS/TLS y manejo de credenciales, lectura de logs y errores de red, autenticación básica y publicación del sistema completo en internet." },
+    ],
+    entregable: "Tu primera pieza operativa: un sistema web full stack construido desde cero con JavaScript, con API REST propia, base de datos relacional e interfaz desplegada en producción, listo para mostrar o usar.",
+  },
+  {
+    id: "flutter-firebase-mvp",
+    numero: "02",
+    ruta: "aplicaciones-mvp",
+    fechas: null,
+    activo: true,
+    lugar: "Instituto IDEGO",
+    direccion: "Cl. 16 #40A-40, Villavicencio",
+    horario: "Lunes a viernes, 4 horas diarias (8:00 a. m. – 12:00 p. m. o 6:00 p. m. – 10:00 p. m.)",
+    intensidad: "80 horas",
+    titulo: "Creación de Apps Móviles y MVPs con Flutter y Firebase",
+    tituloCorto: "Apps Móviles MVP con Flutter y Firebase",
+    enfoque: "Diseño, desarrollo y publicación rápida de aplicaciones móviles multiplataforma conectadas a servicios gestionados en la nube (autenticación, base de datos en tiempo real y almacenamiento) para validar productos en tiempo récord.",
+    paraQuien: "Emprendedores técnicos, personas con bases de programación o egresados del taller Web Full Stack que quieren construir y operar por su cuenta una aplicación móvil funcional en Android/iOS, sin levantar infraestructura backend desde cero.",
+    stack: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "Firebase Storage", "Git"],
+    semanas: [
+      { titulo: "Dart Esencial y Arquitectura de Pantallas en Flutter", contenido: "Sintaxis clave de Dart, StatelessWidget / StatefulWidget, diseño responsivo, temas y navegación fluida entre vistas." },
+      { titulo: "Formularios, Estado Local y Consumo de Datos", contenido: "Validación de entradas, listas dinámicas, operaciones asíncronas (async/await), peticiones HTTP/JSON y manejo de estados de carga y error en pantalla." },
+      { titulo: "Backend Serverless con Firebase", contenido: "Autenticación de usuarios (correo/Google), modelado de colecciones y documentos en Cloud Firestore, reglas de seguridad para no exponer datos en el cliente y subida de archivos en Storage." },
+      { titulo: "Integración Final, Pruebas y App en el Teléfono", contenido: "Sincronización en tiempo real, depuración en dispositivo físico, empaquetado de prueba e instalación de tu MVP funcional en un celular." },
+    ],
+    entregable: "Tu primer MVP operativo: una app móvil instalada en tu celular, con registro de usuarios, base de datos en tiempo real y carga de archivos sobre Firebase, lista para validar con usuarios reales.",
+  },
+  {
     id: "flutter-agentes-ia",
     numero: "01",
     ruta: "agentes-ia",
-    fechas: {
-      inicio: "2027-01-04",
-      fin: "2027-01-29",
-      texto: "4 al 29 de enero de 2027",
-    },
+    activo: false,
+    fechas: null,
     lugar: "Instituto IDEGO",
     direccion: "Cl. 16 #40A-40, Villavicencio",
     horario: "Lunes a viernes, 4 horas diarias",
@@ -87,6 +141,7 @@ export const talleres = [
     id: "flutter",
     numero: "02",
     ruta: "aplicaciones",
+    activo: false,
     titulo: "Desarrollo Móvil con Flutter",
     enfoque:
       "Creación de aplicaciones móviles multiplataforma fluidas con Dart, widgets componibles, estado y consumo de datos.",
@@ -122,6 +177,7 @@ export const talleres = [
     id: "web-js",
     numero: "03",
     ruta: "aplicaciones",
+    activo: false,
     titulo: "Desarrollo Web: JavaScript, Express y React",
     enfoque:
       "Construcción de aplicaciones web modernas separando backend API en Node/Express y frontend interactivo en React.",
@@ -157,6 +213,7 @@ export const talleres = [
     id: "cloud",
     numero: "04",
     ruta: "nube",
+    activo: false,
     titulo: "Arquitectura en la Nube con GCP y AWS",
     enfoque:
       "Diseño y despliegue de infraestructuras escalables, seguras y costo-eficientes comparando conceptos clave en AWS y Google Cloud.",
@@ -192,6 +249,7 @@ export const talleres = [
     id: "analisis-datos",
     numero: "05",
     ruta: "datos-seguridad",
+    activo: false,
     titulo: "Análisis de Datos con Python",
     enfoque:
       "Limpieza, exploración, transformación y visualización de datos para tomar decisiones basadas en evidencia.",
@@ -227,6 +285,7 @@ export const talleres = [
     id: "ciberseguridad",
     numero: "06",
     ruta: "datos-seguridad",
+    activo: false,
     titulo: "Ciberseguridad",
     enfoque:
       "Fundamentos prácticos de seguridad ofensiva/defensiva, superficie de ataque, hardening y buenas prácticas en aplicaciones y sistemas.",
@@ -262,6 +321,7 @@ export const talleres = [
     id: "bases-de-datos",
     numero: "07",
     ruta: "fundamentos",
+    activo: false,
     titulo: "Bases de Datos Relacionales y No Relacionales",
     enfoque:
       "Diseño de datos, normalización, consultas eficientes, índices y cuándo elegir SQL frente a NoSQL.",
@@ -297,6 +357,7 @@ export const talleres = [
     id: "poo",
     numero: "08",
     ruta: "fundamentos",
+    activo: false,
     titulo: "Programación Orientada a Objetos (POO)",
     enfoque:
       "Modelado limpio, encapsulamiento, herencia, polimorfismo, composición y principios SOLID aplicados a código real.",
@@ -332,6 +393,7 @@ export const talleres = [
     id: "laravel",
     numero: "09",
     ruta: "fundamentos",
+    activo: false,
     titulo: "Desarrollo Web Full / Monolítico con Stack Laravel",
     enfoque:
       "Desarrollo ágil de aplicaciones web completas bajo arquitectura MVC monolítica con Laravel.",
@@ -364,3 +426,9 @@ export const talleres = [
       "Una aplicación web en Laravel con login, roles, subida de archivos y notificaciones, desplegada en un servidor y con pruebas esenciales.",
   },
 ];
+
+export const talleresActivos = talleres.filter((t) => t.activo);
+
+export const rutasActivas = rutas.filter(
+  (r) => r.activa && talleresActivos.some((t) => t.ruta === r.id)
+);

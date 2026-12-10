@@ -1,0 +1,74 @@
+/* Sistema visual "Geométrico lima" compartido (brochures y piezas).
+   Las fuentes se cargan con <link> a Google Fonts en cada HTML:
+   Barlow Condensed 800/900, JetBrains Mono 500/700, Nunito 600/700/800. */
+:root {
+  --lima: #d4f53c;
+  --tinta: #08130d;
+  --esmeralda: #10b981;
+  --esmeralda-2: #0b8f63;
+  --esmeralda-3: #064e3b;
+  --hueso: #f7fbe9;
+  --f-titular: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --f-cuerpo: "Nunito", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  font-family: var(--f-cuerpo); font-weight: 600; color: var(--tinta);
+}
+
+/* Marca <CodeJar/> */
+.marca { font-family: var(--f-mono); font-weight: 700; letter-spacing: -0.02em; color: var(--tinta); }
+.marca span { color: var(--esmeralda-3); }
+
+/* Etiqueta superior */
+.eyebrow {
+  font-family: var(--f-mono); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--tinta);
+}
+
+/* Titular condensado */
+.titular {
+  font-family: var(--f-titular); font-weight: 900; text-transform: uppercase;
+  line-height: 0.92; letter-spacing: -0.005em; color: var(--tinta);
+}
+
+/* Línea de metadatos mono */
+.meta {
+  font-family: var(--f-mono); font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--tinta);
+}
+
+/* CTA en píldora oscura */
+.cta {
+  display: inline-block; background: var(--tinta); color: var(--lima);
+  font-family: var(--f-cuerpo); font-weight: 800; border-radius: 999px;
+  padding: 0.7em 1.6em; text-decoration: none; white-space: nowrap;
+}
+
+/* Escalera de rectángulos. Contenedor absoluto con N hijos <div>.
+   Cada hijo se ubica con variables (cualquier unidad):
+   --x distancia al borde derecho, --y distancia arriba, --w ancho, --h alto,
+   --c color (def. esmeralda), --o opacidad (def. .7). */
+.bloques { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bloques > div {
+  position: absolute; right: var(--x, 0); top: var(--y, 0);
+  width: var(--w, 20%); height: var(--h, 20%);
+  background: var(--c, var(--esmeralda)); opacity: var(--o, 0.7);
+}
+
+/* Bento: rejilla de tarjetas */
+.bento { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: var(--gap, 4mm); }
+.bento > * {
+  background: rgba(255, 255, 255, 0.55); border: 1.5px solid var(--tinta);
+  border-radius: var(--radio, 4mm); padding: var(--pad, 4mm);
+}
+.bento > .oscura { background: var(--tinta); color: var(--lima); border-color: var(--tinta); }
+.bento > .ancha { grid-column: 1 / -1; }
+
+/* Split: mitad lima, mitad oscura */
+.split { display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%; }
+.split > :first-child { background: var(--lima); color: var(--tinta); }
+.split > :last-child { background: var(--tinta); color: var(--lima); }
+.split.vertical { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }

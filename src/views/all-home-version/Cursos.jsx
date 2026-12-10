@@ -5,6 +5,7 @@ import useSeo from "../../components/useSeo";
 import { seoCursos } from "../../data/seo";
 import { FloatingWhatsApp } from "react-floating-whatsapp-button";
 import "react-floating-whatsapp-button/dist/index.css";
+import { horariosDisponibles } from "../../data/talleres";
 import CursosLista from "../../components/talleres/CursosLista";
 import CallbackForm from "../../components/talleres/CallbackForm";
 import Instructor from "../../components/talleres/Instructor";
@@ -37,14 +38,16 @@ const Cursos = () => {
           <div className="tl-intro-top">
             <div className="tl-intro-text">
               <p className="tl-label">Talleres · David Murillo</p>
-              <h1>Crear software en la era de la IA</h1>
-              <p className="tl-subtitulo">Talleres intensivos de 4 semanas</p>
+              <h1>Construye y opera como una One Person Company</h1>
+              <p className="tl-subtitulo">
+                Bases sólidas + práctica real + IA donde suma · 4 semanas · 80 horas
+              </p>
               <p>
-                Cada taller dura cuatro semanas y se trabaja sobre código desde
-                la primera sesión. Hay una entrega cada semana, así que siempre
-                sabes qué llevas hecho, y al final armamos un proyecto aplicado
-                que reviso contigo. Los talleres son independientes: puedes tomar
-                solo el que necesitas, sin haber hecho ningún otro antes.
+                No necesitas 5 años de universidad ni un equipo de 10 personas
+                para construir tus propias herramientas. Los 2 talleres son
+                independientes y se conectan: primero la web, después tu MVP
+                móvil. Hay una entrega cada semana y al final armas un proyecto
+                que reviso contigo.
               </p>
             </div>
             <dl className="tl-formato">
@@ -56,6 +59,17 @@ const Cursos = () => {
               ))}
             </dl>
           </div>
+          <p className="tl-label">Jornadas · sujetas a cupo</p>
+          <dl className="tl-formato">
+            {horariosDisponibles.map((h) => (
+              <div key={h.id} className="tl-formato-row">
+                <dt>{h.titulo}</dt>
+                <dd>
+                  {h.horario} · {h.intensidad}
+                </dd>
+              </div>
+            ))}
+          </dl>
           <ol className="tl-semanas-tipo">
             {semanasTipo.map(([t, d], i) => (
               <li key={t}>

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useHistory, useLocation } from "react-router-dom";
-import { rutas, talleres, fechasVigentes } from "../../data/talleres";
+import { rutasActivas as rutas, talleresActivos as talleres, fechasVigentes } from "../../data/talleres";
 import { IconoTaller } from "./iconos";
 
 const contar = (rutaId) => talleres.filter((t) => t.ruta === rutaId).length;

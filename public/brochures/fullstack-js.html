@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Desarrollo Web Full Stack desde Cero con JavaScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Sistema visual "Geométrico lima" compartido (brochures y piezas).
+   Las fuentes se cargan con <link> a Google Fonts en cada HTML:
+   Barlow Condensed 800/900, JetBrains Mono 500/700, Nunito 600/700/800. */
+:root {
+  --lima: #d4f53c;
+  --tinta: #08130d;
+  --esmeralda: #10b981;
+  --esmeralda-2: #0b8f63;
+  --esmeralda-3: #064e3b;
+  --hueso: #f7fbe9;
+  --f-titular: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --f-cuerpo: "Nunito", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  font-family: var(--f-cuerpo); font-weight: 600; color: var(--tinta);
+}
+
+/* Marca <CodeJar/> */
+.marca { font-family: var(--f-mono); font-weight: 700; letter-spacing: -0.02em; color: var(--tinta); }
+.marca span { color: var(--esmeralda-3); }
+
+/* Etiqueta superior */
+.eyebrow {
+  font-family: var(--f-mono); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--tinta);
+}
+
+/* Titular condensado */
+.titular {
+  font-family: var(--f-titular); font-weight: 900; text-transform: uppercase;
+  line-height: 0.92; letter-spacing: -0.005em; color: var(--tinta);
+}
+
+/* Línea de metadatos mono */
+.meta {
+  font-family: var(--f-mono); font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--tinta);
+}
+
+/* CTA en píldora oscura */
+.cta {
+  display: inline-block; background: var(--tinta); color: var(--lima);
+  font-family: var(--f-cuerpo); font-weight: 800; border-radius: 999px;
+  padding: 0.7em 1.6em; text-decoration: none; white-space: nowrap;
+}
+
+/* Escalera de rectángulos. Contenedor absoluto con N hijos <div>.
+   Cada hijo se ubica con variables (cualquier unidad):
+   --x distancia al borde derecho, --y distancia arriba, --w ancho, --h alto,
+   --c color (def. esmeralda), --o opacidad (def. .7). */
+.bloques { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bloques > div {
+  position: absolute; right: var(--x, 0); top: var(--y, 0);
+  width: var(--w, 20%); height: var(--h, 20%);
+  background: var(--c, var(--esmeralda)); opacity: var(--o, 0.7);
+}
+
+/* Bento: rejilla de tarjetas */
+.bento { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: var(--gap, 4mm); }
+.bento > * {
+  background: rgba(255, 255, 255, 0.55); border: 1.5px solid var(--tinta);
+  border-radius: var(--radio, 4mm); padding: var(--pad, 4mm);
+}
+.bento > .oscura { background: var(--tinta); color: var(--lima); border-color: var(--tinta); }
+.bento > .ancha { grid-column: 1 / -1; }
+
+/* Split: mitad lima, mitad oscura */
+.split { display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%; }
+.split > :first-child { background: var(--lima); color: var(--tinta); }
+.split > :last-child { background: var(--tinta); color: var(--lima); }
+.split.vertical { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+
+</style>
+<style>
+@page { size: A4; margin: 0; }
+body { background: #fff; font-size: 10pt; line-height: 1.5; }
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.contenido { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+
+/* Página 1: lima */
+.p1 { background: var(--lima); }
+.p1 .contenido { padding: 16mm 66mm 14mm 16mm; }
+.p1 .fila { display: flex; justify-content: space-between; align-items: baseline; }
+.p1 .marca { font-size: 13pt; }
+.p1 .eyebrow { font-size: 8.5pt; margin-top: 16mm; }
+.p1 .titular { font-size: 41pt; margin-top: 4mm; }
+.p1 .tag {
+  display: inline-block; align-self: flex-start; margin-top: 6mm; background: var(--tinta); color: var(--lima);
+  font-family: var(--f-mono); font-weight: 500; font-size: 8.5pt; padding: 1.8mm 3.5mm; border-radius: 999px;
+}
+.p1 h2, .p2 h2 {
+  font-family: var(--f-mono); font-weight: 700; font-size: 8pt; text-transform: uppercase;
+  letter-spacing: 0.08em; margin-bottom: 1.5mm;
+}
+.p1 .texto { margin-top: 9mm; font-size: 10.5pt; }
+.p1 .texto + .texto { margin-top: 6mm; }
+.p1 .texto p { font-weight: 700; }
+.p1 .ficha { margin-top: auto; --cols: 2; --gap: 3mm; --pad: 3.2mm 4mm; --radio: 3mm; }
+.ficha .k { font-family: var(--f-mono); font-weight: 700; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; }
+.ficha .v { font-weight: 800; font-size: 10pt; line-height: 1.35; margin-top: 0.8mm; }
+.ficha .v small { display: block; font-weight: 700; font-size: 8.5pt; opacity: 0.85; }
+.ficha .oscura .k { color: var(--lima); opacity: 0.8; }
+
+/* Página 2: hueso con franja lima */
+.p2 { background: var(--hueso); }
+.p2 .franja { position: absolute; left: 0; right: 0; top: 0; height: 30mm; background: var(--lima); }
+.p2 .contenido { padding: 12mm 16mm 14mm; }
+.p2 .fila { display: flex; justify-content: space-between; align-items: baseline; position: relative; z-index: 2; }
+.p2 .marca { font-size: 13pt; }
+.p2 .eyebrow { font-size: 8.5pt; }
+.p2 .seccion { margin-top: 9mm; }
+.p2 .fila + .seccion { margin-top: 17mm; }
+.p2 .temario { list-style: none; }
+.p2 .temario li { display: grid; grid-template-columns: 26mm 1fr; gap: 4mm; padding: 3.2mm 0; border-top: 1.5px solid var(--tinta); }
+.p2 .temario li:last-child { border-bottom: 1.5px solid var(--tinta); }
+.p2 .temario .n { font-family: var(--f-mono); font-weight: 700; font-size: 8.5pt; text-transform: uppercase; padding-top: 1.2mm; color: var(--esmeralda-3); }
+.p2 .temario strong { display: block; font-weight: 800; font-size: 10.5pt; line-height: 1.3; margin-bottom: 0.8mm; }
+.p2 .temario p { font-size: 9.2pt; line-height: 1.45; }
+.p2 .entregable {
+  background: var(--lima); border-radius: 4mm; padding: 5mm 6mm;
+}
+.p2 .entregable .titular { font-size: 21pt; margin-bottom: 2mm; }
+.p2 .entregable p { font-weight: 700; font-size: 10pt; }
+.p2 .docente p { font-size: 10pt; }
+.p2 .empresas { display: flex; flex-wrap: wrap; gap: 1.8mm; margin-top: 2.5mm; }
+.p2 .empresas span {
+  font-family: var(--f-mono); font-weight: 500; font-size: 7.8pt; border: 1.2px solid var(--tinta);
+  border-radius: 999px; padding: 0.8mm 2.8mm;
+}
+.p2 .cierre {
+  margin-top: auto; background: var(--tinta); color: #fff; border-radius: 5mm; padding: 7mm 8mm;
+  display: flex; justify-content: space-between; align-items: center; gap: 6mm;
+}
+.p2 .cierre .titular { color: var(--lima); font-size: 26pt; }
+.p2 .cierre .meta { color: #fff; font-size: 8pt; line-height: 1.7; margin-top: 3mm; text-transform: none; }
+.p2 .cierre .meta a { color: var(--lima); text-decoration: none; }
+.p2 .cierre .cta { background: var(--lima); color: var(--tinta); font-size: 10pt; }
+
+@media screen {
+  html { background: #e5e7eb; }
+  body { background: #e5e7eb; padding: 12px 0 24px; }
+  .page { margin: 0 auto 16px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); flex-shrink: 0; }
+  .page:last-child { margin-bottom: 0; }
+}
+</style></head><body>
+
+<section class="page p1">
+  <div class="bloques">
+    <div style="--x:0;--y:0;--w:62mm;--h:120mm;--c:#10b981;--o:.55"></div>
+    <div style="--x:0;--y:40mm;--w:50mm;--h:120mm;--c:#10b981;--o:.7"></div>
+    <div style="--x:0;--y:85mm;--w:40mm;--h:120mm;--c:#0b8f63;--o:.75"></div>
+    <div style="--x:0;--y:135mm;--w:30mm;--h:120mm;--c:#0b8f63;--o:.85"></div>
+    <div style="--x:0;--y:185mm;--w:20mm;--h:120mm;--c:#064e3b;--o:.85"></div>
+    <div style="--x:0;--y:225mm;--w:11mm;--h:80mm;--c:#064e3b;--o:.95"></div>
+  </div>
+  <div class="contenido">
+    <div class="fila"><div class="marca"><span>&lt;</span>CodeJar<span>/&gt;</span></div></div>
+    <div class="eyebrow">Taller 01 · Desarrollo Web Full Stack</div>
+    <h1 class="titular">Desarrollo Web Full Stack desde Cero con JavaScript</h1>
+    <div class="tag">Construye y opera como una One Person Company</div>
+    <div class="texto"><h2>Enfoque</h2><p>Construcción paso a paso de un sistema web completo usando JavaScript de punta a punta: lógica de programación, protocolo HTTP (Request/Response), asincronía (async/await), API REST en Node.js/Express, base de datos SQL e interfaz web conectada.</p></div>
+    <div class="texto"><h2>¿Para quién es?</h2><p>No necesitas experiencia previa en programación; empezamos por la lógica. Es para quienes quieren dejar los tutoriales sueltos, entender cómo se construye, conecta y depura un sistema web real desde cero, y poder construir y operar por su cuenta sus propias herramientas.</p></div>
+    <div class="ficha bento"><div class="oscura"><div class="k">Duración</div><div class="v">4 semanas · 80 h</div></div><div class=""><div class="k">Jornadas</div><div class="v">Mañana 8:00 a. m. – 12:00 p. m.<br>Noche 6:00 p. m. – 10:00 p. m.<small>Sujetas a cupo</small></div></div><div class="ancha"><div class="k">Lugar</div><div class="v">Instituto IDEGO<small>Cl. 16 #40A-40, Villavicencio</small></div></div><div class="ancha"><div class="k">Requisitos</div><div class="v">Tener 16 años o más<br>Portátil propio: mínimo 4 GB de RAM (recomendado 8 GB)<br>Sistema operativo Windows, Linux o macOS</div></div><div class="ancha"><div class="k">Stack</div><div class="v">JavaScript · Node.js · Express · SQL · HTTP / JSON · HTML / CSS · Git</div></div></div>
+  </div>
+</section>
+
+<section class="page p2">
+  <div class="franja"></div>
+  <div class="contenido">
+    <div class="fila"><div class="marca"><span>&lt;</span>CodeJar<span>/&gt;</span></div><div class="eyebrow">Taller 01 · Desarrollo Web Full Stack</div></div>
+    <div class="seccion"><h2>Temario · 4 semanas</h2><ol class="temario"><li><span class="n">Semana 1</span><div><strong>Lógica en JavaScript y Servidor HTTP a Mano</strong><p>Estructuras de control, colecciones, asincronía (async/await con try/catch) y creación de un servidor HTTP nativo en Node.js entendiendo Request, Response, headers, códigos de estado y diagnóstico básico por capas (Modelo OSI).</p></div></li><li><span class="n">Semana 2</span><div><strong>API REST y Base de Datos Real</strong><p>Rutas y controladores con Express, validaciones, modelado de tablas en SQL, consultas esenciales y persistencia real de datos.</p></div></li><li><span class="n">Semana 3</span><div><strong>Interfaz Web en JavaScript Conectada al Sistema</strong><p>Manipulación del DOM, gestión de estado en pantalla, consumo de la API con fetch y seguimiento completo del flujo desde el clic hasta la base de datos.</p></div></li><li><span class="n">Semana 4</span><div><strong>Seguridad Básica, Variables de Entorno y Despliegue</strong><p>Configuración con .env, HTTPS/TLS y manejo de credenciales, lectura de logs y errores de red, autenticación básica y publicación del sistema completo en internet.</p></div></li></ol></div>
+    <div class="seccion entregable"><h2>Entregable final</h2><div class="titular">Lo que construyes</div><p>Tu primera pieza operativa: un sistema web full stack construido desde cero con JavaScript, con API REST propia, base de datos relacional e interfaz desplegada en producción, listo para mostrar o usar.</p></div>
+    <div class="seccion docente"><h2>Quién lo enseña</h2>
+      <p><strong>David Murillo</strong>, desarrollador de software con más de 10 años de experiencia.</p>
+      <div class="empresas"><span>PentagranM</span><span>Karrot</span><span>Adventis</span><span>DANE</span><span>Doctor Aki</span><span>Cien Cuadras</span><span>Refinancia</span><span>Ipm-X</span><span>Comfy</span><span>SmartQuick</span></div>
+    </div>
+    <div class="cierre">
+      <div>
+        <div class="titular">Reserva tu cupo</div>
+        <div class="meta">WhatsApp <a target="_top" href="https://wa.me/573232805247?text=Hola%20David%2C%20me%20interesa%20el%20taller%20de%20Desarrollo%20Web%20Full%20Stack%20desde%20Cero%20con%20JavaScript">323 280 52 47</a><br>codejar.me/cursos/fullstack-js<br>Villavicencio, Meta</div>
+      </div>
+      <a target="_top" class="cta" href="https://wa.me/573232805247?text=Hola%20David%2C%20me%20interesa%20el%20taller%20de%20Desarrollo%20Web%20Full%20Stack%20desde%20Cero%20con%20JavaScript">Escríbenos</a>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  function ajustar() {
+    var z = Math.min(1, (window.innerWidth - 24) / 794);
+    document.documentElement.style.zoom = z;
+  }
+  ajustar();
+  window.addEventListener("resize", ajustar);
+})();
+</script></body></html>

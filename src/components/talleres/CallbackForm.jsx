@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { talleres } from "../../data/talleres";
+import { talleresActivos as talleres } from "../../data/talleres";
 
 const HORARIOS = ["Mañana", "Tarde", "Noche"];
 

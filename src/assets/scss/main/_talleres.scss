@@ -835,3 +835,62 @@ main [id] {
     }
   }
 }
+
+// Brochure web (iframe a pantalla completa bajo una barra delgada)
+.tl-brochure {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: #0b0f0d;
+  font-family: "Nunito", sans-serif;
+
+  .tl-brochure-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 20px;
+    border-bottom: $tl-line;
+    color: $text-primary;
+
+    h1 {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: $text-primary;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    a {
+      font-family: $tl-mono;
+      font-size: 12px;
+      color: $brand-green;
+      text-decoration: none;
+      white-space: nowrap;
+      &:hover {
+        color: $brand-green-hover;
+      }
+    }
+  }
+
+  iframe {
+    flex: 1;
+    width: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 600px) {
+    .tl-brochure-bar {
+      padding: 8px 12px;
+      h1 {
+        display: none;
+      }
+    }
+  }
+}
