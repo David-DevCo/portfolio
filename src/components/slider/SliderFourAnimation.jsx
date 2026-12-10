@@ -1,6 +1,7 @@
 import React from "react";
 import { VideoTag } from "react-video-tag";
 import { Link } from 'react-router-dom';
+import BloquesDeco from "../BloquesDeco";
 import { talleresActivos, fechasVigentes } from '../../data/talleres';
 
 const proximo = talleresActivos.find(fechasVigentes);
@@ -24,6 +25,8 @@ const Slider = () => {
           poster={`${"img/bg-2.jpg"}`}
         />
       </div>
+
+      <BloquesDeco />
 
       <div className="hero-video-content" data-aos="fade-up">
         <span className="badge-tech">

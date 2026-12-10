@@ -1,0 +1,66 @@
+// Escalera decorativa (componente BloquesDeco)
+.bloques-deco {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(18vw, 260px);
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    right: 0;
+    height: 20%;
+  }
+
+  span:nth-child(1) {
+    top: 0;
+    width: 100%;
+    background: $brand-lime;
+    opacity: 0.12;
+  }
+  span:nth-child(2) {
+    top: 20%;
+    width: 80%;
+    background: $emerald-1;
+    opacity: 0.18;
+  }
+  span:nth-child(3) {
+    top: 40%;
+    width: 60%;
+    background: $emerald-2;
+    opacity: 0.25;
+  }
+  span:nth-child(4) {
+    top: 60%;
+    width: 40%;
+    background: $emerald-3;
+    opacity: 0.3;
+  }
+  span:nth-child(5) {
+    top: 80%;
+    width: 20%;
+    background: $emerald-3;
+    opacity: 0.35;
+  }
+
+  @media (max-width: 767px) {
+    display: none;
+  }
+
+  // En las paginas de talleres/servicios el contenido ocupa 1100px centrados:
+  // los bloques viven en el margen lateral, nunca detras del texto.
+  &.bloques-deco--margen {
+    left: auto;
+    right: calc(50% - 50vw);
+    width: calc(50vw - 560px);
+    height: 460px;
+    bottom: auto;
+    z-index: 0;
+    @media (max-width: 1279px) {
+      display: none;
+    }
+  }
+}

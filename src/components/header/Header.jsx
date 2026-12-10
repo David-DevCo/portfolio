@@ -29,9 +29,7 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="header-menu-desktop">
-            <NavLink exact to="/" className="header-nav-link" activeClassName="active">
-              Inicio
-            </NavLink>
+    
             <NavLink to="/cursos" className="header-nav-link nav-cursos" activeClassName="active">
               Cursos
             </NavLink>
@@ -41,12 +39,7 @@ const Header = () => {
             <a href="/#about" className="header-nav-link">
               Sobre mí
             </a>
-            <a href="/#work" className="header-nav-link">
-              Experiencia
-            </a>
-            <a href="/#services" className="header-nav-link">
-              Habilidades
-            </a>
+           
             <a
               href="https://www.linkedin.com/in/david-murillo-7bab9067/"
               target="_blank"
@@ -92,9 +85,7 @@ const Header = () => {
         {/* Mobile Menu */}
         <div className={`header-mobile-menu ${isOpen ? "open" : ""}`}>
           <div className="mobile-menu-content">
-            <NavLink exact to="/" className="mobile-nav-link" activeClassName="active" onClick={closeMenu}>
-              Inicio
-            </NavLink>
+   
             <NavLink to="/cursos" className="mobile-nav-link nav-cursos" activeClassName="active" onClick={closeMenu}>
               Cursos
             </NavLink>
@@ -104,12 +95,7 @@ const Header = () => {
             <a href="/#about" className="mobile-nav-link" onClick={closeMenu}>
               Sobre mí
             </a>
-            <a href="/#work" className="mobile-nav-link" onClick={closeMenu}>
-              Experiencia
-            </a>
-            <a href="/#services" className="mobile-nav-link" onClick={closeMenu}>
-              Habilidades
-            </a>
+        
             <div className="mobile-menu-divider"></div>
             <a
               href="https://www.linkedin.com/in/david-murillo-7bab9067/"

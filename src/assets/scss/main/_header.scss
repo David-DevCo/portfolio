@@ -42,7 +42,7 @@
   transition: all 0.3s ease;
 
   .brand-symbol {
-    color: $brand-green;
+    color: $brand-lime;
   }
 
   .brand-text {
@@ -52,7 +52,7 @@
 
   &:hover {
     .brand-text {
-      color: $brand-green;
+      color: $brand-lime;
     }
   }
 }
@@ -96,8 +96,8 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background-color: $brand-green;
-  color: #022c22;
+  background-color: $brand-lime;
+  color: $brand-ink;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -109,8 +109,8 @@
   }
 
   &:hover {
-    background-color: $brand-green-hover;
-    box-shadow: 0 0 20px $brand-green-glow;
+    background-color: $brand-lime-hover;
+    box-shadow: 0 0 20px $brand-lime-glow;
     transform: translateY(-1px);
   }
 }
@@ -202,11 +202,11 @@
 
   &:hover {
     background-color: rgba(255, 255, 255, 0.05);
-    color: $brand-green;
+    color: $brand-lime;
   }
 
   &.active {
-    color: $brand-green;
+    color: $brand-lime;
   }
 }
 
@@ -222,8 +222,8 @@
   justify-content: center;
   gap: 10px;
   padding: 16px 24px;
-  background-color: $brand-green;
-  color: #022c22;
+  background-color: $brand-lime;
+  color: $brand-ink;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
@@ -232,21 +232,21 @@
   transition: all 0.3s ease;
 
   &:hover {
-    background-color: $brand-green-hover;
-    box-shadow: 0 0 25px $brand-green-glow;
+    background-color: $brand-lime-hover;
+    box-shadow: 0 0 25px $brand-lime-glow;
   }
 }
 
 // Enlace "Cursos" destacado en amarillo (desktop y móvil)
 .header-nav-link.nav-cursos,
 .mobile-nav-link.nav-cursos {
-  background-color: #facc15;
-  color: #1a1503;
+  background-color: $brand-lime;
+  color: $brand-ink;
   font-weight: 600;
 
   &:hover,
   &.active {
-    background-color: #fde047;
-    color: #1a1503;
+    background-color: $brand-lime-hover;
+    color: $brand-ink;
   }
 }

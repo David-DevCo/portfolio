@@ -59,7 +59,7 @@
     font-weight: 600;
     background-color: $brand-green-bg;
     color: $brand-green;
-    border: 1px solid rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba($emerald-1, 0.25);
     margin-bottom: 24px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -75,15 +75,18 @@
   }
 
   h1 {
-    font-size: 4rem;
+    font-family: $font-display;
+    font-size: 5rem;
     font-weight: 800;
+    line-height: 1.02;
+    text-transform: uppercase;
     color: $text-primary;
     margin: 0 0 10px 0;
-    letter-spacing: -1.5px;
+    letter-spacing: -0.005em;
 
     .name-highlight {
-      color: $brand-green;
-      text-shadow: 0 0 30px $brand-green-glow;
+      color: $brand-lime;
+      text-shadow: 0 0 30px $brand-lime-glow;
     }
   }
 
@@ -103,7 +106,7 @@
     margin-bottom: 35px;
 
     strong {
-      color: $brand-green;
+      color: $brand-lime;
       font-weight: 600;
     }
   }
@@ -116,8 +119,8 @@
   flex-wrap: wrap;
 
   .btn-primary-green {
-    background-color: $brand-green;
-    color: #020617;
+    background-color: $brand-lime;
+    color: $brand-ink;
     font-weight: 600;
     padding: 14px 28px;
     border-radius: 12px;
@@ -126,8 +129,8 @@
     transition: all 0.3s ease;
 
     &:hover {
-      background-color: $brand-green-hover;
-      box-shadow: 0 0 25px $brand-green-glow;
+      background-color: $brand-lime-hover;
+      box-shadow: 0 0 25px $brand-lime-glow;
       transform: translateY(-2px);
     }
   }
@@ -144,9 +147,9 @@
     transition: all 0.3s ease;
 
     &:hover {
-      background-color: $brand-green-bg;
-      border-color: $brand-green;
-      color: $brand-green-hover;
+      background-color: $brand-lime-bg;
+      border-color: $brand-lime;
+      color: $brand-lime-hover;
       transform: translateY(-2px);
     }
   }
@@ -174,7 +177,7 @@
     font-weight: 500;
     background-color: $brand-green-bg;
     color: $brand-green-hover;
-    border: 1px solid rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba($emerald-1, 0.15);
   }
 
   h3 {
@@ -241,7 +244,7 @@
     font-weight: 600;
     background-color: $brand-green-bg;
     color: $brand-green;
-    border: 1px solid rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba($emerald-1, 0.25);
     text-transform: uppercase;
     letter-spacing: 1px;
 
@@ -264,8 +267,8 @@
     letter-spacing: -1px;
 
     .text-gradient-green {
-      color: $brand-green;
-      text-shadow: 0 0 30px $brand-green-glow;
+      color: $brand-lime;
+      text-shadow: 0 0 30px $brand-lime-glow;
     }
   }
 
@@ -284,8 +287,8 @@
     flex-wrap: wrap;
 
     .btn-primary-green {
-      background-color: $brand-green;
-      color: #020617;
+      background-color: $brand-lime;
+      color: $brand-ink;
       font-weight: 600;
       padding: 14px 28px;
       border-radius: 12px;
@@ -294,8 +297,8 @@
       transition: all 0.3s ease;
 
       &:hover {
-        background-color: $brand-green-hover;
-        box-shadow: 0 0 25px $brand-green-glow;
+        background-color: $brand-lime-hover;
+        box-shadow: 0 0 25px $brand-lime-glow;
         transform: translateY(-2px);
       }
     }
@@ -312,9 +315,9 @@
       transition: all 0.3s ease;
 
       &:hover {
-        background-color: $brand-green-bg;
-        border-color: $brand-green;
-        color: $brand-green-hover;
+        background-color: $brand-lime-bg;
+        border-color: $brand-lime;
+        color: $brand-lime-hover;
         transform: translateY(-2px);
       }
     }
@@ -359,7 +362,7 @@
 
 .pricing-card-main {
   background-color: $bg-card;
-  border: 1px solid rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba($brand-lime, 0.15);
   border-radius: 24px;
   display: grid;
   grid-template-columns: 1fr;
@@ -368,7 +371,7 @@
   transition: border-color 0.3s ease;
 
   &:hover {
-    border-color: rgba(16, 185, 129, 0.35);
+    border-color: rgba($brand-lime, 0.35);
   }
 
   @media (min-width: 768px) {
@@ -397,7 +400,7 @@
     background-color: $brand-green-bg;
     padding: 4px 12px;
     border-radius: 9999px;
-    border: 1px solid rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba($emerald-1, 0.2);
     margin-bottom: 20px;
     letter-spacing: 0.5px;
   }
@@ -423,7 +426,7 @@
     .currency {
       font-size: 1.8rem;
       font-weight: 600;
-      color: $brand-green;
+      color: $brand-lime;
       margin-right: 4px;
     }
     .price {
@@ -540,7 +543,7 @@
   transition: all 0.3s ease;
 
   &:hover {
-    border-color: rgba(16, 185, 129, 0.2);
+    border-color: rgba($brand-lime, 0.2);
   }
 }
 
@@ -555,7 +558,7 @@
   margin: 0;
   font-weight: 700;
   text-transform: uppercase;
-  border-left: 3px solid $brand-green;
+  border-left: 3px solid $brand-lime;
   padding-left: 14px;
 }
 
@@ -612,7 +615,7 @@
     margin-top: 8px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #10b981;
+    color: $emerald-1;
     text-decoration: none;
 
     &:hover {
@@ -667,7 +670,7 @@
     margin-bottom: 30px;
     font-weight: 700;
     text-transform: uppercase;
-    border-left: 3px solid $brand-green;
+    border-left: 3px solid $brand-lime;
     padding-left: 12px;
   }
 }
@@ -691,12 +694,12 @@
   transition: all 0.3s ease;
 
   &:hover {
-    border-color: rgba(16, 185, 129, 0.25);
+    border-color: rgba($brand-lime, 0.25);
     background-color: rgba(9, 13, 22, 0.8);
     transform: translateY(-2px);
 
     .progress-ring__circle {
-      filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.6));
+      filter: drop-shadow(0 0 4px rgba($emerald-1, 0.6));
     }
   }
 
@@ -711,6 +714,10 @@
 
   .progress-ring {
     transform: rotate(-90deg);
+  }
+
+  .progress-ring {
+    color: $emerald-1;
   }
 
   .progress-ring__circle {
@@ -794,7 +801,7 @@
   text-decoration: none;
 
   &:hover {
-    border-color: rgba(16, 185, 129, 0.3);
+    border-color: rgba($brand-lime, 0.3);
     transform: translateY(-10px);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   }
@@ -870,10 +877,10 @@
   z-index: 10;
 
   &:hover {
-    background-color: $brand-green;
-    color: #020617;
-    border-color: $brand-green;
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    background-color: $brand-lime;
+    color: $brand-ink;
+    border-color: $brand-lime;
+    box-shadow: 0 0 15px rgba($brand-lime, 0.4);
   }
 
   &.left { left: 0; }
@@ -896,7 +903,7 @@
     transition: all 0.3s ease;
 
     &.active {
-      background-color: $brand-green;
+      background-color: $brand-lime;
       width: 24px;
       border-radius: 4px;
     }
@@ -943,7 +950,7 @@
     font-weight: 600;
     background-color: $brand-green-bg;
     color: $brand-green;
-    border: 1px solid rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba($emerald-1, 0.25);
     margin-bottom: 20px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -966,7 +973,7 @@
     letter-spacing: -0.5px;
 
     .gradient-text {
-      background: linear-gradient(135deg, $brand-green 0%, #34d399 100%);
+      background: linear-gradient(135deg, $brand-lime 0%, $emerald-1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -1001,7 +1008,7 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
-    border-color: rgba(16, 185, 129, 0.3);
+    border-color: rgba($brand-lime, 0.3);
     transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 
@@ -1010,7 +1017,7 @@
     }
 
     .curso-cta {
-      color: $brand-green;
+      color: $brand-lime;
 
       i {
         transform: translateX(4px);
@@ -1071,7 +1078,7 @@
   background-color: $brand-green-bg;
   padding: 5px 12px;
   border-radius: 6px;
-  border: 1px solid rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba($emerald-1, 0.15);
 }
 
 .curso-cta {
@@ -1115,7 +1122,7 @@
   font-weight: 700;
 
   .brand-symbol {
-    color: $brand-green;
+    color: $brand-lime;
   }
 
   .brand-text {
@@ -1137,7 +1144,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-      color: $brand-green;
+      color: $brand-lime;
     }
   }
 }
@@ -1173,7 +1180,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+    background: radial-gradient(circle at 20% 50%, rgba($brand-lime, 0.03) 0%, transparent 50%);
     pointer-events: none;
   }
 
@@ -1226,7 +1233,7 @@
   padding: 20px 24px;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 10px 30px rgba($emerald-1, 0.3);
   z-index: 2;
 
   .experience-number {
@@ -1267,7 +1274,7 @@
   font-weight: 600;
   background-color: $brand-green-bg;
   color: $brand-green;
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba($emerald-1, 0.25);
   margin-bottom: 20px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -1291,7 +1298,7 @@
   letter-spacing: -1px;
 
   .gradient-text {
-    background: linear-gradient(135deg, $brand-green 0%, #34d399 100%);
+    background: linear-gradient(135deg, $brand-lime 0%, $emerald-1 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -1304,7 +1311,7 @@
   margin: 0;
 
   .color-theme {
-    color: $brand-green;
+    color: $brand-lime;
     font-weight: 600;
   }
 }
@@ -1320,7 +1327,7 @@
   font-style: italic;
   margin-bottom: 20px;
   padding-left: 20px;
-  border-left: 3px solid $brand-green;
+  border-left: 3px solid $brand-lime;
 }
 
 .about-text {
@@ -1387,12 +1394,12 @@
   }
 
   .btn-primary-green {
-    background-color: $brand-green;
-    color: #022c22;
+    background-color: $brand-lime;
+    color: $brand-ink;
 
     &:hover {
-      background-color: $brand-green-hover;
-      box-shadow: 0 0 25px $brand-green-glow;
+      background-color: $brand-lime-hover;
+      box-shadow: 0 0 25px $brand-lime-glow;
       transform: translateY(-2px);
     }
   }
@@ -1403,9 +1410,9 @@
     border: 1px solid rgba(255, 255, 255, 0.15);
 
     &:hover {
-      background-color: $brand-green-bg;
-      border-color: $brand-green;
-      color: $brand-green-hover;
+      background-color: $brand-lime-bg;
+      border-color: $brand-lime;
+      color: $brand-lime-hover;
       transform: translateY(-2px);
     }
   }
@@ -1445,6 +1452,6 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 1.6rem;
   font-weight: 600;
-  color: $brand-green;
+  color: $brand-lime;
   background-color: #0d131f;
 }

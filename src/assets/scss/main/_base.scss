@@ -17,8 +17,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(16, 185, 129, 0.25);
-  color: $brand-green-hover;
+  background-color: rgba($brand-lime, 0.25);
+  color: $brand-lime-hover;
 }
 
 .font-alt {

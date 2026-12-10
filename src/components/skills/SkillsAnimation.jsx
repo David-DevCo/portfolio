@@ -1,11 +1,7 @@
 import React from "react";
 
 const educationData = [
-  {
-    year: "2018",
-    title: "Tecnólogo Formulación de proyectos",
-    institution: "SENA",
-  },
+
   {
     year: "2015",
     title: "Técnico en Programación de Software",
@@ -47,7 +43,8 @@ function CircularSkill({ name, percentage }) {
         <svg className="progress-ring" width="90" height="90">
           <circle
             className="progress-ring__background"
-            stroke="rgba(16, 185, 129, 0.06)"
+            stroke="currentColor"
+            strokeOpacity="0.06"
             strokeWidth={strokeWidth}
             fill="transparent"
             r={radius}
@@ -56,7 +53,7 @@ function CircularSkill({ name, percentage }) {
           />
           <circle
             className="progress-ring__circle"
-            stroke="#10b981"
+            stroke="currentColor"
             strokeWidth={strokeWidth}
             strokeDasharray={`${circumference} ${circumference}`}
             strokeDashoffset={strokeDashoffset}

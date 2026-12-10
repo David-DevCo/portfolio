@@ -1,3 +1,4 @@
+import BloquesDeco from "../../components/BloquesDeco";
 import React from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/FooterAnimation";
@@ -34,6 +35,7 @@ const Cursos = () => {
       <Header />
 
       <main className="talleres-page">
+        <BloquesDeco className="bloques-deco--margen" />
         <section className="tl-intro">
           <div className="tl-intro-top">
             <div className="tl-intro-text">

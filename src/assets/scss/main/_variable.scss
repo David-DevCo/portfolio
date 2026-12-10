@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900&display=swap");
 
 $px-theme: #dc965a !default;
 $px-dark: #1c1d24 !default;
@@ -13,6 +13,7 @@ $px-font-size: 16px !default;
 $px-line-height: 1.7 !default;
 $px-font: "Nunito", monospac !default;
 $px-font-alt: "Nunito", serif !default;
+$font-display: "Barlow Condensed", "Nunito", sans-serif;
 
 $px-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px !default;
 $px-shadow-sm: 0 0 30px rgba(0, 0, 0, 0.1%) !default;
@@ -33,12 +34,24 @@ $text-primary: #f8fafc;
 $text-secondary: #94a3b8;
 $text-muted: #64748b;
 
-// --- ACENTOS VERDE ESMERALDA ---
+// --- ACENTOS VERDE ESMERALDA (secundario) ---
 $brand-green: #10b981;
 $brand-green-hover: #34d399;
 $brand-green-glow: rgba(16, 185, 129, 0.35);
 $brand-green-bg: rgba(16, 185, 129, 0.08);
 
+// --- ACENTO PRINCIPAL LIMA ---
+$brand-lime: #d4f53c;
+$brand-lime-hover: #e3fa6e;
+$brand-lime-bg: rgba(212, 245, 60, 0.08);
+$brand-lime-glow: rgba(212, 245, 60, 0.3);
+$brand-ink: #08130d;
+
+// --- ESCALERA ESMERALDA (secundario) ---
+$emerald-1: #10b981;
+$emerald-2: #0b8f63;
+$emerald-3: #064e3b;
+
 // --- BORDES ---
 $border-subtle: rgba(255, 255, 255, 0.06);
-$border-hover: rgba(16, 185, 129, 0.2);
+$border-hover: rgba(212, 245, 60, 0.2);

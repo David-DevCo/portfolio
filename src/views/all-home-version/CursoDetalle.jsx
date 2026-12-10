@@ -1,3 +1,4 @@
+import BloquesDeco from "../../components/BloquesDeco";
 import React from "react";
 import { Link, Redirect, useParams } from "react-router-dom";
 import Header from "../../components/header/Header";
@@ -36,6 +37,7 @@ const CursoDetalle = () => {
       <Header />
 
       <main className="talleres-page">
+        <BloquesDeco className="bloques-deco--margen" />
         <Link to="/cursos" className="tl-volver tl-mono">
           ← Todos los cursos
         </Link>
