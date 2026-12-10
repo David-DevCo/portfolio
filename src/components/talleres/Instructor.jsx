@@ -10,7 +10,10 @@ const Instructor = () => (
         proyectos en producción: los errores que he cometido, las decisiones que
         tomaría de nuevo y las que no.
       </p>
-      <img src="/img/about/me_2026.jpeg" alt="David Murillo" />
+      <picture>
+        <source srcSet="/img/about/me_2026.webp" type="image/webp" />
+        <img src="/img/about/me_2026.jpeg" alt="David Murillo" width="800" height="1067" loading="lazy" decoding="async" />
+      </picture>
     </div>
     <div className="tl-instructor-col">
       <h2>Dónde he aplicado lo que enseño</h2>

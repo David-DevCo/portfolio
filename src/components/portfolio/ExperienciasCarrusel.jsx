@@ -140,11 +140,18 @@ export default function ExperienciasCarrusel() {
                   >
                     <div className="card-image-box">
                       {exp.img ? (
-                        <img 
-                          src={`/img/portafolio/${exp.img}.jpg`} 
-                          alt={exp.company}
-                          className="portfolio-img"
-                        />
+                        <picture>
+                          <source srcSet={`/img/portafolio/${exp.img}.webp`} type="image/webp" />
+                          <img 
+                            src={`/img/portafolio/${exp.img}.jpg`} 
+                            alt={exp.company}
+                            className="portfolio-img"
+                            width="440"
+                            height="600"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
                       ) : (
                         <div className="portfolio-img portfolio-img-texto" aria-hidden="true">
                           {exp.company}

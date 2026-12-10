@@ -21,8 +21,8 @@ const Slider = () => {
           muted={`${true}`}
           playsInline={`${true}`}
           loop={`${true}`}
-          src={`${"videos/dynamo.mp4"}`}
-          poster={`${"img/bg-2.jpg"}`}
+          src={`${"/videos/dynamo-720.mp4"}`}
+          poster={`${"/videos/dynamo-poster.jpg"}`}
         />
       </div>
 

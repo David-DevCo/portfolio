@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
 @import "variable";
 
 $tl-line: 1px solid rgba(255, 255, 255, 0.08);
@@ -971,3 +970,5 @@ main [id] {
     }
   }
 }
+
+picture { display: contents; }

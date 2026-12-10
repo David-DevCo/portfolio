@@ -38,6 +38,22 @@ jobs:
             --delete \
             --cache-control "no-cache"
 
+      # S3 (origen REST de CloudFront) no resuelve /ruta -> /ruta/index.html.
+      # Subimos el HTML prerenderizado de cada ruta también como /ruta y /ruta/
+      # para que /cursos, /cursos/<id>, /cursos/<id>/brochure, etc. carguen directo.
+      - name: Publish clean URLs
+        run: |
+          cd build
+          find . -mindepth 2 -name index.html | while read -r f; do
+            ruta="${f#./}"
+            ruta="${ruta%/index.html}"
+            for key in "$ruta" "$ruta/"; do
+              aws s3 cp "$f" "s3://codejar.me/$key" \
+                --content-type "text/html; charset=utf-8" \
+                --cache-control "no-cache"
+            done
+          done
+
       - name: Invalidate CloudFront Cache
         run: |
           aws cloudfront create-invalidation \

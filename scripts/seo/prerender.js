@@ -3,7 +3,9 @@
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
-const { execFileSync } = require("child_process");
+const { execFile } = require("child_process");
+const { promisify } = require("util");
+const execFileAsync = promisify(execFile);
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const BUILD = path.join(ROOT, "build");
@@ -109,14 +111,15 @@ async function renderizarBodies(rutas) {
   try {
     for (const ruta of rutas) {
       try {
-        const dom = execFileSync(
+        // Async: el servidor estático vive en este mismo proceso
+        const { stdout: dom } = await execFileAsync(
           chrome,
           [
             "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
             `--user-data-dir=${perfil}`, "--virtual-time-budget=5000", "--dump-dom",
             `http://127.0.0.1:${puerto}${ruta}`,
           ],
-          { encoding: "utf8", timeout: 60000, maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }
+          { encoding: "utf8", timeout: 60000, maxBuffer: 64 * 1024 * 1024 }
         );
         const root = extraerRoot(dom);
         if (root && root.length > 200) resultado[ruta] = root;

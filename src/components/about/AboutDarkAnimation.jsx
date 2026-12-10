@@ -22,11 +22,18 @@ const About = () => {
           >
             <div className="about-image-container">
               <div className="about-image-wrapper">
-                <img
-                  src="img/about/me_2026.jpeg"
-                  alt="David Murillo, desarrollador de software"
-                  className="about-image"
-                />
+                <picture>
+                  <source srcSet="img/about/me_2026.webp" type="image/webp" />
+                  <img
+                    src="img/about/me_2026.jpeg"
+                    alt="David Murillo, desarrollador de software"
+                    className="about-image"
+                    width="800"
+                    height="1067"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
                 <div className="about-image-overlay"></div>
               </div>
               {/* Floating badge */}
