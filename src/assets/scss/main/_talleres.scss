@@ -911,3 +911,63 @@ main [id] {
     }
   }
 }
+
+.talleres-page .tl-faq {
+  padding: 48px 0 8px;
+  border-top: $tl-line;
+
+  .tl-ruta-head {
+    margin-bottom: 24px;
+  }
+  .tl-faq-item {
+    border-top: $tl-line;
+    &:last-child {
+      border-bottom: $tl-line;
+    }
+    summary {
+      position: relative;
+      padding: 18px 40px 18px 0;
+      color: $text-primary;
+      font-weight: 700;
+      font-size: 17px;
+      cursor: pointer;
+      list-style: none;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &::after {
+        content: "+";
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: $tl-mono;
+        font-size: 20px;
+        color: $brand-lime;
+      }
+      &:hover {
+        color: $brand-lime-hover;
+      }
+      &:focus-visible {
+        outline: 2px solid $brand-lime;
+        outline-offset: 2px;
+      }
+    }
+    &[open] summary::after {
+      content: "−";
+    }
+    p {
+      padding: 0 40px 20px 0;
+      max-width: 760px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tl-faq-item summary {
+      font-size: 16px;
+    }
+    .tl-faq-item p {
+      padding-right: 0;
+    }
+  }
+}

@@ -10,6 +10,8 @@ import "react-floating-whatsapp-button/dist/index.css";
 import ListaExperiencias from "../../components/talleres/ListaExperiencias";
 import CotizacionForm from "../../components/servicios/CotizacionForm";
 import { servicios, proceso } from "../../data/servicios";
+import Faq from "../../components/Faq";
+import { faqServicios } from "../../data/faq";
 
 const datos = [
   ["Ubicación", "Villavicencio, Meta"],
@@ -99,6 +101,8 @@ const Servicios = () => {
           </p>
           <ListaExperiencias />
         </section>
+
+        <Faq preguntas={faqServicios} />
 
         <section id="cotizar" className="tl-callback">
           <h2>Cuéntanos tu proyecto</h2>

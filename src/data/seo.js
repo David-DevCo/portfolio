@@ -18,9 +18,9 @@ export const seoCursos = {
 };
 
 export const seoServicios = {
-  titulo: "Desarrollo de software a la medida en Villavicencio | CodeJar",
+  titulo: "Desarrollo de Software a la Medida e IA en Villavicencio | CodeJar",
   descripcion:
-    "Aplicaciones web, apps móviles, automatización con IA e integraciones a la medida para empresas en Villavicencio, Meta, con más de 10 años de experiencia.",
+    "Cotiza software a la medida en Villavicencio: apps web y móviles, automatización con IA e integraciones. Más de 10 años de experiencia, precio cerrado.",
   ruta: "/servicios",
 };
 
@@ -31,12 +31,18 @@ const recortar = (texto, max) => {
   return corte.slice(0, espacio > 0 ? espacio : corte.length).replace(/[\s.,;:]+$/, "") + "…";
 };
 
+// Nombres más cortos para que el title no pase de ~65 caracteres
+const tituloSeoCurso = {
+  "fullstack-js": "Full Stack JavaScript",
+  "flutter-firebase-mvp": "Flutter y Firebase",
+};
+
 export const seoCurso = (t) => {
   const prefijo = t.fechas
     ? `${t.fechas.texto}${t.lugar ? " · " + t.lugar : ""}. `
     : "";
   return {
-    titulo: `${t.titulo} en Villavicencio | CodeJar`,
+    titulo: `Taller ${tituloSeoCurso[t.id] || t.tituloCorto || t.titulo} en Villavicencio (4 semanas) | CodeJar`,
     descripcion: recortar(prefijo + t.enfoque, 155),
     ruta: `/cursos/${t.id}`,
   };
@@ -49,7 +55,61 @@ export const seoBrochure = (t) => ({
   noindex: true,
 });
 
+const nivelCurso = { "fullstack-js": "Principiante", "flutter-firebase-mvp": "Intermedio" };
+
+const LINKEDIN = "https://www.linkedin.com/in/david-murillo-7bab9067/";
+const GITHUB = "https://github.com/David-DevCo";
+const DIRECCION = {
+  "@type": "PostalAddress",
+  streetAddress: "Cl. 16 #40A-40",
+  addressLocality: "Villavicencio",
+  addressRegion: "Meta",
+  addressCountry: "CO",
+};
+
+const organizacion = {
+  "@type": "Organization",
+  name: "CodeJar",
+  url: SITIO,
+  sameAs: [LINKEDIN, GITHUB],
+};
+
+const david = {
+  "@type": "Person",
+  name: "David Murillo",
+  url: LINKEDIN,
+  sameAs: [LINKEDIN, GITHUB],
+};
+
 export const jsonLdCurso = (t, requisitos) => {
+  const horas = t.intensidad && /(\d+)/.exec(t.intensidad);
+  const instancia = {
+    "@type": "CourseInstance",
+    courseMode: "onsite",
+    courseSchedule: {
+      "@type": "Schedule",
+      repeatFrequency: "Daily",
+      byDay: [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+      ],
+      duration: "PT4H",
+    },
+    location: {
+      "@type": "Place",
+      name: t.lugar || "Instituto IDEGO",
+      address: DIRECCION,
+    },
+    instructor: david,
+  };
+  if (horas) instancia.courseWorkload = `PT${horas[1]}H`;
+  if (t.fechas) {
+    instancia.startDate = t.fechas.inicio;
+    instancia.endDate = t.fechas.fin;
+  }
   const curso = {
     "@context": "https://schema.org",
     "@type": "Course",
@@ -57,33 +117,69 @@ export const jsonLdCurso = (t, requisitos) => {
     description: t.enfoque,
     url: `${SITIO}/cursos/${t.id}`,
     inLanguage: "es",
-    provider: { "@type": "Organization", name: "CodeJar", url: SITIO },
+    teaches: (t.stack || []).join(", "),
+    provider: organizacion,
     coursePrerequisites: (requisitos || []).join(". "),
+    hasCourseInstance: instancia,
   };
-  if (t.fechas) {
-    const horas = t.intensidad && /(\d+)/.exec(t.intensidad);
-    const instancia = {
-      "@type": "CourseInstance",
-      courseMode: "onsite",
-      startDate: t.fechas.inicio,
-      endDate: t.fechas.fin,
-    };
-    if (horas) instancia.courseWorkload = `PT${horas[1]}H`;
-    if (t.lugar) {
-      instancia.location = {
-        "@type": "Place",
-        name: t.lugar,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: (t.direccion || "").split(",")[0].trim(),
-          addressLocality: "Villavicencio",
-          addressRegion: "Meta",
-          addressCountry: "CO",
-        },
-      };
-    }
-    instancia.instructor = { "@type": "Person", name: "David Murillo" };
-    curso.hasCourseInstance = instancia;
-  }
+  if (nivelCurso[t.id]) curso.educationalLevel = nivelCurso[t.id];
   return curso;
 };
+
+export const jsonLdNegocio = (servicios) => ({
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "CodeJar",
+  url: SITIO,
+  telephone: "+573232805247",
+  image: SITIO + OG_IMAGEN,
+  areaServed: [
+    { "@type": "City", name: "Villavicencio" },
+    { "@type": "AdministrativeArea", name: "Meta" },
+    { "@type": "Country", name: "Colombia" },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Villavicencio",
+    addressRegion: "Meta",
+    addressCountry: "CO",
+  },
+  founder: david,
+  employee: david,
+  sameAs: [LINKEDIN, GITHUB],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Servicios de desarrollo de software",
+    itemListElement: (servicios || []).map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: s.titulo, description: s.descripcion },
+    })),
+  },
+});
+
+export const jsonLdFaq = (preguntas) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: preguntas.map((f) => ({
+    "@type": "Question",
+    name: f.pregunta,
+    acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+  })),
+});
+
+// Páginas retiradas -> destino. Fuente para el prerender (HTML de redirección);
+// src/router/Routes.js mantiene los mismos <Redirect> para la SPA.
+export const redirecciones = {
+  "/cursos/flutter-agentes-ia": "/cursos/flutter-firebase-mvp",
+  "/cursos/agentes-ia": "/cursos/flutter-firebase-mvp",
+  "/cursos/flutter": "/cursos/flutter-firebase-mvp",
+  "/cursos/web-js": "/cursos/fullstack-js",
+  "/front-end": "/cursos/fullstack-js",
+  "/back-end": "/cursos/fullstack-js",
+  "/apps": "/cursos/flutter-firebase-mvp",
+  "/bases-de-datos": "/cursos",
+  "/arquitectura-de-software": "/cursos",
+  "/como-crear-proyecto-web": "/cursos",
+};
+// Cursos retirados sin equivalente directo (activo:false) -> /cursos
+export const redirigirRetiradoPorDefecto = "/cursos";

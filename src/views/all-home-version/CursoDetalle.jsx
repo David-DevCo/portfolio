@@ -11,6 +11,8 @@ import { rutas, talleres, talleresActivos, fechasVigentes, requisitosMinimos } f
 import CallbackForm from "../../components/talleres/CallbackForm";
 import Instructor from "../../components/talleres/Instructor";
 import { IconoTaller } from "../../components/talleres/iconos";
+import Faq from "../../components/Faq";
+import { faqCurso } from "../../data/faq";
 
 const CursoDetalle = () => {
   const { id } = useParams();
@@ -127,6 +129,8 @@ const CursoDetalle = () => {
               ))}
           </ul>
         </section>
+
+        <Faq preguntas={faqCurso(t)} />
 
         <Instructor />
       </main>

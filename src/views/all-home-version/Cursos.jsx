@@ -10,6 +10,8 @@ import { horariosDisponibles } from "../../data/talleres";
 import CursosLista from "../../components/talleres/CursosLista";
 import CallbackForm from "../../components/talleres/CallbackForm";
 import Instructor from "../../components/talleres/Instructor";
+import Faq from "../../components/Faq";
+import { faqCursos } from "../../data/faq";
 
 const formato = [
   ["Duración", "4 semanas"],
@@ -102,6 +104,8 @@ const Cursos = () => {
             Ver mi perfil en LinkedIn
           </a>
         </section>
+
+        <Faq preguntas={faqCursos} />
 
         <Instructor />
       </main>
