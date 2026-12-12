@@ -27,7 +27,7 @@
 
 ---
 
-## 2. Piezas (en `public/img/facebook/campana-1/`)
+## 2. Piezas (en `public/img/anuncios/archivo/campana-1/`)
 
 | Archivo | Formato | Ángulo | Uso |
 |---|---|---|---|
@@ -36,7 +36,7 @@
 | `c-resultado.png` | 1:1 | Resultado: "Termina enero con tu app en tu celular" + teléfono | Anuncio C |
 | `carrusel-1.png` … `carrusel-5.png` | 1:1 | Gancho → temario → 3 agentes → internet → separa tu cupo | Anuncio D (carrusel) |
 | `historia.png` | 9:16 | Gancho + WhatsApp, con zonas seguras | Stories |
-| `../../flyers/flutter-agentes-ia.png` | 4:5 | Pieza completa | Feed (opcional) |
+| `../../../flyers/flutter-agentes-ia.png` | 4:5 | Pieza completa | Feed (opcional) |
 | `/videos/flutter-agentes-ia.mp4` | 9:16, 35 s | Video con música | Reels y Stories |
 
 **Cómo probar:** pon A, B, C y el carrusel en el mismo conjunto de anuncios. Después de 4–5 días, apaga los dos con el costo por conversación más alto y deja correr los mejores.
@@ -110,7 +110,7 @@ Cuando respondan, da el precio y la forma de pago, y pide nombre completo y núm
 
 ## 6. Antes de lanzar
 
-- [ ] Publicar la página de Facebook con la foto de perfil y la portada nuevas (`public/img/facebook/`).
+- [ ] Publicar la página de Facebook con la foto de perfil y la portada nuevas (`public/img/anuncios/marca/`).
 - [ ] Conectar WhatsApp a la página (Configuración → Cuentas vinculadas).
 - [ ] Desplegar la web para que `codejar.me/cursos/flutter-agentes-ia` y el brochure estén en línea.
 - [ ] Definir el precio y cuántos cupos hay.

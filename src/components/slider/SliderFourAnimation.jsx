@@ -34,9 +34,11 @@ const Slider = () => {
           Aprender haciendo
         </span>
         
-        <h1>
+        <p className="hero-saludo">
           Soy <span className="name-highlight">David</span>
-        </h1>
+        </p>
+
+        <h1>Cursos de programación y desarrollo de software en Villavicencio</h1>
         
         <h2>Crear software en la era de la IA</h2>
         

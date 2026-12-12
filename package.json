@@ -39,6 +39,7 @@
     "campana-1": "node scripts/facebook/campana-1.js",
     "campana-2": "node scripts/facebook/campana-2.js",
     "campana-2-lima": "node scripts/facebook/campana-2-lima.js",
+    "anuncios": "node scripts/anuncios/generar.js",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

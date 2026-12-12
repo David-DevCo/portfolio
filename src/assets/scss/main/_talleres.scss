@@ -764,12 +764,19 @@ main [id] {
     padding: 0;
 
     li {
+      border-top: $tl-line;
+    }
+    li > a {
       display: grid;
       grid-template-columns: 44px 1fr;
       gap: 6px 16px;
       align-items: start;
       padding: 20px 0;
-      border-top: $tl-line;
+      color: inherit;
+      text-decoration: none;
+    }
+    li > a:hover .tl-titulo {
+      color: $brand-green;
     }
     .tl-icono {
       grid-row: span 2;
@@ -972,3 +979,14 @@ main [id] {
 }
 
 picture { display: contents; }
+
+// Texto de lectura del blog
+.talleres-page .blog-texto {
+  max-width: 760px;
+  h2 {
+    margin: 40px 0 12px;
+  }
+  p {
+    line-height: 1.75;
+  }
+}

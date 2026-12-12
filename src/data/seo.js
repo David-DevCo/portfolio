@@ -57,6 +57,7 @@ export const seoBrochure = (t) => ({
 
 const nivelCurso = { "fullstack-js": "Principiante", "flutter-firebase-mvp": "Intermedio" };
 
+const YOUTUBE = "https://www.youtube.com/channel/UCz7eedmxjkdv-FL9H0mFr8Q";
 const LINKEDIN = "https://www.linkedin.com/in/david-murillo-7bab9067/";
 const GITHUB = "https://github.com/David-DevCo";
 const DIRECCION = {
@@ -131,31 +132,112 @@ export const jsonLdNegocio = (servicios) => ({
   "@type": "ProfessionalService",
   name: "CodeJar",
   url: SITIO,
+  description:
+    "Desarrollo de software a la medida en Villavicencio, Meta: aplicaciones web, apps móviles, automatización con IA, integraciones y talleres de programación.",
   telephone: "+573232805247",
   image: SITIO + OG_IMAGEN,
+  logo: SITIO + "/img/logo/logo.svg",
   areaServed: [
     { "@type": "City", name: "Villavicencio" },
     { "@type": "AdministrativeArea", name: "Meta" },
     { "@type": "Country", name: "Colombia" },
   ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Villavicencio",
-    addressRegion: "Meta",
-    addressCountry: "CO",
-  },
+  address: DIRECCION,
   founder: david,
   employee: david,
-  sameAs: [LINKEDIN, GITHUB],
+  sameAs: [LINKEDIN, GITHUB, YOUTUBE],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Servicios de desarrollo de software",
     itemListElement: (servicios || []).map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.titulo, description: s.descripcion },
+      itemOffered: {
+        "@type": "Service",
+        name: s.titulo,
+        description: s.descripcion,
+        url: `${SITIO}/servicios/${s.slug}`,
+      },
     })),
   },
 });
+
+export const seoServicio = (s) => {
+  const completo = `${s.tituloSeo} | CodeJar`;
+  return {
+    titulo: completo.length > 65 ? s.tituloSeo : completo,
+    descripcion: recortar(s.resumen, 155),
+    ruta: `/servicios/${s.slug}`,
+  };
+};
+
+export const jsonLdServicio = (s) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: s.tituloSeo,
+  serviceType: s.titulo,
+  description: s.resumen,
+  url: `${SITIO}/servicios/${s.slug}`,
+  provider: {
+    "@type": "ProfessionalService",
+    name: "CodeJar",
+    url: SITIO,
+    telephone: "+573232805247",
+  },
+  areaServed: [
+    { "@type": "City", name: "Villavicencio" },
+    { "@type": "AdministrativeArea", name: "Meta" },
+    { "@type": "Country", name: "Colombia" },
+  ],
+});
+
+export const jsonLdMigas = (items) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([nombre, ruta], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: nombre,
+    item: SITIO + ruta,
+  })),
+});
+
+export const seoBlog = {
+  titulo: "Blog de desarrollo de software y programación | CodeJar",
+  descripcion:
+    "Guías y artículos sobre desarrollo de software a la medida, automatización con IA y cómo aprender programación en Villavicencio y Colombia.",
+  ruta: "/blog",
+};
+
+export const seoArticulo = (a) => {
+  const completo = `${a.titulo} | CodeJar`;
+  return {
+    titulo: completo.length > 70 ? a.titulo : completo,
+    descripcion: recortar(a.descripcion, 155),
+    ruta: `/blog/${a.slug}`,
+  };
+};
+
+export const jsonLdArticulo = (a) => {
+  const url = `${SITIO}/blog/${a.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: a.titulo,
+    description: a.descripcion,
+    datePublished: a.fecha,
+    dateModified: a.fecha,
+    inLanguage: "es",
+    author: david,
+    publisher: {
+      "@type": "Organization",
+      name: "CodeJar",
+      url: SITIO,
+      logo: { "@type": "ImageObject", url: SITIO + "/img/logo/logo.svg" },
+    },
+    image: SITIO + OG_IMAGEN,
+    mainEntityOfPage: url,
+  };
+};
 
 export const jsonLdFaq = (preguntas) => ({
   "@context": "https://schema.org",

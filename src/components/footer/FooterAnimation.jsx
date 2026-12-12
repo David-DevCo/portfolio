@@ -16,6 +16,7 @@ const Footer = () => {
         <div className="footer-links">
           <Link to="/cursos">Cursos</Link>
           <Link to="/servicios">Servicios</Link>
+          <Link to="/blog">Blog</Link>
           <a href="/cv/david_cv.pdf" download="David_Murillo_CV.pdf">
             Descargar CV
           </a>

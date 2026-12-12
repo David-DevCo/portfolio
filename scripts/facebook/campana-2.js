@@ -1,16 +1,14 @@
 // Campaña 2 (One Person Company): piezas para Facebook (4:5) y TikTok (9:16).
 // Uso: npm run campana-2   (CHROME_PATH para cambiar el binario de Chrome)
-// Salida: public/img/facebook/campana-2/
-//   {opc,fullstack-js,flutter-firebase-mvp,servicios}-facebook.png   1080x1350
-//   {opc,fullstack-js,flutter-firebase-mvp,servicios}-tiktok.png     1080x1920
+// Salida: public/img/anuncios/<grupo>/{meta,tiktok}/<angulo>-oscuro.png (mapa en campana-2-temas.js)
+//   meta 1080x1350, tiktok 1080x1920
 // TikTok: zonas seguras. Nada importante en 140 px arriba, 420 px abajo ni 160 px a la derecha.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
-const { ROOT, WA, cargar, temas } = require("./campana-2-temas");
+const { ROOT, WA, DESTINO, salida, cargar, temas } = require("./campana-2-temas");
 
-const OUT = path.join(ROOT, "public", "img", "facebook", "campana-2");
 const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 const FOTO = "file://" + path.join(ROOT, "public", "img", "about", "me_2026.jpeg");
 
@@ -92,13 +90,14 @@ function capturar(html, w, h, salida, tmp, nombre) {
 (async () => {
   const datos = await cargar();
   const T = temas(datos);
-  fs.mkdirSync(OUT, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "campana2-"));
   try {
     for (const [id, tema] of Object.entries(T)) {
       for (const f of ["facebook", "tiktok"]) {
         const { html, w, h } = pieza(tema, f, datos.jornadas);
-        capturar(html, w, h, path.join(OUT, `${id}-${f}.png`), tmp, `${id}-${f}`);
+        const out = salida(DESTINO[id].grupo, f, `${DESTINO[id].base}-oscuro.png`);
+        fs.mkdirSync(path.dirname(out), { recursive: true });
+        capturar(html, w, h, out, tmp, `${id}-${f}`);
       }
     }
   } finally {

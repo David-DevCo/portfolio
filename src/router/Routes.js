@@ -5,6 +5,9 @@ import Cursos from "../views/all-home-version/Cursos";
 import Inicio from "../views/all-home-version/Inicio";
 import Planes from "../views/all-home-version/Planes";
 import Servicios from "../views/all-home-version/Servicios";
+import ServicioDetalle from "../views/all-home-version/ServicioDetalle";
+import Blog from "../views/blog/Blog";
+import Articulo from "../views/blog/Articulo";
 import NotFound from "../views/NotFound";
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 import ScrollTopBehaviour from "../components/ScrollTopBehaviour";
@@ -23,7 +26,10 @@ const Routes = () => {
           <Route exact path="/cursos/:id/brochure" component={CursoBrochure} />
           <Route path="/cursos/:id" component={CursoDetalle} />
           <Route exact path="/cursos" component={Cursos} />
-          <Route path="/servicios" component={Servicios} />
+          <Route exact path="/servicios" component={Servicios} />
+          <Route path="/servicios/:slug" component={ServicioDetalle} />
+          <Route exact path="/blog" component={Blog} />
+          <Route path="/blog/:slug" component={Articulo} />
           <Route path="/planes" component={Planes} />
           <Redirect from="/front-end" to="/cursos/fullstack-js" />
           <Redirect from="/back-end" to="/cursos/fullstack-js" />

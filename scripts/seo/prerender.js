@@ -143,10 +143,11 @@ const conBody = (html, root) =>
   if (!fs.existsSync(indice)) throw new Error("prerender: build/index.html no existe; corre npm run build");
   const plantilla = fs.readFileSync(indice, "utf8");
   const { talleres, talleresActivos: activos, requisitosMinimos } = await cargar("talleres.js");
-  const { SITIO, seoCursos, seoServicios, seoCurso, seoBrochure, jsonLdCurso, jsonLdNegocio, jsonLdFaq, redirecciones, redirigirRetiradoPorDefecto } =
+  const { SITIO, seoCursos, seoServicios, seoCurso, seoBrochure, jsonLdCurso, jsonLdNegocio, jsonLdFaq, seoBlog, seoServicio, seoArticulo, jsonLdServicio, jsonLdArticulo, jsonLdMigas, redirecciones, redirigirRetiradoPorDefecto } =
     await cargar("seo.js");
   const { faqCursos, faqCurso, faqServicios } = await cargar("faq.js");
   const { serviciosLista } = await cargar("serviciosLista.js");
+  const { articulos } = await cargar("blog.js");
 
   // ruta -> { html (solo head), body: boolean }
   const paginas = new Map();
@@ -161,19 +162,43 @@ const conBody = (html, root) =>
   agregar("/cursos", pagina(plantilla, SITIO, seoCursos, ldScript(jsonLdFaq(faqCursos))));
   agregar("/servicios", pagina(plantilla, SITIO, seoServicios, negocio + ldScript(jsonLdFaq(faqServicios))));
 
+  for (const sv of serviciosLista) {
+    const seo = seoServicio(sv);
+    agregar(
+      seo.ruta,
+      pagina(
+        plantilla,
+        SITIO,
+        seo,
+        ldScript(jsonLdServicio(sv)) +
+          ldScript(jsonLdMigas([["Inicio", "/"], ["Servicios", "/servicios"], [sv.titulo, seo.ruta]])) +
+          ldScript(jsonLdFaq(sv.faq))
+      )
+    );
+  }
+
+  agregar(
+    seoBlog.ruta,
+    pagina(plantilla, SITIO, seoBlog, ldScript(jsonLdMigas([["Inicio", "/"], ["Blog", "/blog"]])))
+  );
+  for (const a of articulos) {
+    const seo = seoArticulo(a);
+    agregar(
+      seo.ruta,
+      pagina(
+        plantilla,
+        SITIO,
+        seo,
+        ldScript(jsonLdArticulo(a)) +
+          ldScript(jsonLdMigas([["Inicio", "/"], ["Blog", "/blog"], [a.titulo, seo.ruta]]))
+      )
+    );
+  }
+
   for (const t of activos) {
     const seo = seoCurso(t);
-    const migas = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: SITIO + "/" },
-        { "@type": "ListItem", position: 2, name: "Cursos", item: SITIO + "/cursos" },
-        { "@type": "ListItem", position: 3, name: t.titulo, item: SITIO + seo.ruta },
-      ],
-    };
     const extra =
-      ldScript(jsonLdCurso(t, requisitosMinimos)) + ldScript(migas) + ldScript(jsonLdFaq(faqCurso(t)));
+      ldScript(jsonLdCurso(t, requisitosMinimos)) + ldScript(jsonLdMigas([["Inicio", "/"], ["Cursos", "/cursos"], [t.titulo, seo.ruta]])) + ldScript(jsonLdFaq(faqCurso(t)));
     agregar(seo.ruta, pagina(plantilla, SITIO, seo, extra));
     const sb = seoBrochure(t);
     agregar(sb.ruta, pagina(plantilla, SITIO, sb), false);
@@ -209,14 +234,22 @@ const conBody = (html, root) =>
   }
 
   const hoy = new Date().toISOString().slice(0, 10);
-  const prioridad = (r) => (r === "/" ? "1.0" : r === "/cursos" || r === "/cursos/fullstack-js" || r === "/cursos/flutter-firebase-mvp" ? "0.9" : "0.8");
-  const orden = ["/", "/cursos", "/servicios", ...generadas.filter((r) => r.startsWith("/cursos/") && !r.endsWith("/brochure"))];
+  const fechaArticulo = Object.fromEntries(articulos.map((a) => [`/blog/${a.slug}`, a.fecha]));
+  const prioridad = (r) =>
+    r === "/blog" ? "0.6" : r.startsWith("/blog/") ? "0.7" : r.startsWith("/servicios/") ? "0.8" : (r === "/" ? "1.0" : r === "/cursos" || r === "/cursos/fullstack-js" || r === "/cursos/flutter-firebase-mvp" ? "0.9" : "0.8");
+  const orden = [
+    "/", "/cursos", "/servicios",
+    ...generadas.filter((r) => r.startsWith("/servicios/")),
+    ...generadas.filter((r) => r.startsWith("/cursos/") && !r.endsWith("/brochure")),
+    "/blog",
+    ...generadas.filter((r) => r.startsWith("/blog/")),
+  ];
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     orden
       .map(
         (r) =>
-          `  <url>\n    <loc>${esc(SITIO + (r === "/" ? "/" : r))}</loc>\n    <lastmod>${hoy}</lastmod>\n    <priority>${prioridad(r)}</priority>\n  </url>`
+          `  <url>\n    <loc>${esc(SITIO + (r === "/" ? "/" : r))}</loc>\n    <lastmod>${fechaArticulo[r] || hoy}</lastmod>\n    <priority>${prioridad(r)}</priority>\n  </url>`
       )
       .join("\n") +
     `\n</urlset>\n`;

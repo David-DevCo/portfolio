@@ -1,6 +1,6 @@
 // Imágenes para la página de Facebook de CodeJar.
 // Uso: npm run facebook   (CHROME_PATH para cambiar el binario de Chrome)
-// Salida en public/img/facebook/:
+// Salida en public/img/anuncios/marca/:
 //   perfil.png  720x720   (Facebook la recorta en círculo: todo va dentro del círculo central)
 //   portada.png 1640x924  (móvil la muestra completa; escritorio muestra la franja central
 //                          de ~1640x624, por eso lo importante va entre y=150 y y=774)
@@ -10,7 +10,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const OUT = path.join(ROOT, "public", "img", "facebook");
+const OUT = path.join(ROOT, "public", "img", "anuncios", "marca");
 const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 const FOTO = "file://" + path.join(ROOT, "public", "img", "about", "me_2026.jpeg");
 

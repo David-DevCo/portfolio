@@ -70,4 +70,17 @@ function temas({ web, flutter }) {
   };
 }
 
-module.exports = { ROOT, WA, svg, cargar, temas, si, fi };
+// Destino en public/img/anuncios/ por tema: carpeta de grupo + código base del ángulo.
+// Plataforma: facebook (4:5) -> "meta", tiktok (9:16) -> "tiktok".
+const ANUNCIOS = path.join(ROOT, "public", "img", "anuncios");
+const DESTINO = {
+  opc: { grupo: "talleres/paraguas", base: "m4-no-se-por-donde" },
+  "fullstack-js": { grupo: "talleres/web-fullstack", base: "a-aspiracion" },
+  "flutter-firebase-mvp": { grupo: "talleres/flutter-mvp", base: "a-idea-app" },
+  servicios: { grupo: "empresas", base: "excel" },
+};
+const PLATAFORMA = { facebook: "meta", tiktok: "tiktok" };
+// Ruta absoluta de salida: <anuncios>/<grupo>/<plataforma>/<base>-<estilo>.png (estilo: oscuro, lima, a-resumen-bento...)
+const salida = (grupo, formato, archivo) => path.join(ANUNCIOS, grupo, PLATAFORMA[formato] || formato, archivo);
+
+module.exports = { ROOT, WA, ANUNCIOS, DESTINO, PLATAFORMA, salida, svg, cargar, temas, si, fi };

@@ -60,7 +60,7 @@ const Servicios = () => {
             {servicios.map((s) => {
               const Icono = s.icono;
               return (
-                <div key={s.id} className="tl-fila is-static">
+                <Link key={s.id} to={`/servicios/${s.slug}`} className="tl-fila">
                   <span className="tl-icono" aria-hidden="true">
                     <Icono />
                   </span>
@@ -69,7 +69,8 @@ const Servicios = () => {
                     <span className="tl-enfoque">{s.descripcion}</span>
                     <span className="tl-stack">{s.ejemplos.join(", ")}</span>
                   </span>
-                </div>
+                  <span className="tl-ver">Ver servicio →</span>
+                </Link>
               );
             })}
           </div>

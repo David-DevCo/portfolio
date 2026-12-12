@@ -37,11 +37,13 @@ const HomeFour = () => {
             const Icono = s.icono;
             return (
               <li key={s.id}>
-                <span className="tl-icono" aria-hidden="true">
-                  <Icono />
-                </span>
-                <span className="tl-titulo">{s.titulo}</span>
-                <span className="tl-enfoque">{s.descripcion}</span>
+                <Link to={`/servicios/${s.slug}`}>
+                  <span className="tl-icono" aria-hidden="true">
+                    <Icono />
+                  </span>
+                  <span className="tl-titulo">{s.titulo}</span>
+                  <span className="tl-enfoque">{s.descripcion}</span>
+                </Link>
               </li>
             );
           })}

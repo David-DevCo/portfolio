@@ -36,6 +36,9 @@ const Header = () => {
             <NavLink to="/servicios" className="header-nav-link" activeClassName="active">
               Servicios
             </NavLink>
+            <NavLink to="/blog" className="header-nav-link" activeClassName="active">
+              Blog
+            </NavLink>
             <a href="/#about" className="header-nav-link">
               Sobre mí
             </a>
@@ -91,6 +94,9 @@ const Header = () => {
             </NavLink>
             <NavLink to="/servicios" className="mobile-nav-link" activeClassName="active" onClick={closeMenu}>
               Servicios
+            </NavLink>
+            <NavLink to="/blog" className="mobile-nav-link" activeClassName="active" onClick={closeMenu}>
+              Blog
             </NavLink>
             <a href="/#about" className="mobile-nav-link" onClick={closeMenu}>
               Sobre mí

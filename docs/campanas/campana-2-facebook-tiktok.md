@@ -33,20 +33,20 @@ Los talleres no tienen fecha fija: hay pre-inscripción por jornada y el grupo a
 
 ---
 
-## 2. Piezas (en `public/img/facebook/campana-2/`)
+## 2. Piezas (en `public/img/anuncios/<grupo>/{meta,tiktok}/`, sufijo `-oscuro`)
 
 Se generan con `npm run campana-2`.
 
 | Archivo | Formato | Texto grande | Uso |
 |---|---|---|---|
-| `opc-facebook.png` | 4:5 (1080x1350) | ¿NO SABES DE TECNOLOGÍA? | Anuncio 0B |
-| `opc-tiktok.png` | 9:16 (1080x1920) | ¿NO SABES DE TECNOLOGÍA? | Publicación orgánica en TikTok (0B) |
-| `fullstack-js-facebook.png` | 4:5 | NO NECESITAS 5 AÑOS PARA CREAR SOFTWARE. | Anuncios 0A y 1 |
-| `fullstack-js-tiktok.png` | 9:16 | NO NECESITAS 5 AÑOS PARA CREAR SOFTWARE. | Publicación orgánica en TikTok |
-| `flutter-firebase-mvp-facebook.png` | 4:5 | DE IDEA A APP EN TU CELULAR EN 4 SEMANAS. | Anuncio 2 |
-| `flutter-firebase-mvp-tiktok.png` | 9:16 | DE IDEA A APP EN TU CELULAR EN 4 SEMANAS. | Publicación orgánica en TikTok |
-| `servicios-facebook.png` | 4:5 | ¿TU EMPRESA SIGUE OPERANDO EN EXCEL? | Anuncio 3 |
-| `servicios-tiktok.png` | 9:16 | ¿TU EMPRESA SIGUE OPERANDO EN EXCEL? | Publicación orgánica en TikTok |
+| `talleres/paraguas/meta/m4-no-se-por-donde-oscuro.png` | 4:5 (1080x1350) | ¿NO SABES DE TECNOLOGÍA? | Anuncio 0B |
+| `talleres/paraguas/tiktok/m4-no-se-por-donde-oscuro.png` | 9:16 (1080x1920) | ¿NO SABES DE TECNOLOGÍA? | Publicación orgánica en TikTok (0B) |
+| `talleres/web-fullstack/meta/a-aspiracion-oscuro.png` | 4:5 | NO NECESITAS 5 AÑOS PARA CREAR SOFTWARE. | Anuncios 0A y 1 |
+| `talleres/web-fullstack/tiktok/a-aspiracion-oscuro.png` | 9:16 | NO NECESITAS 5 AÑOS PARA CREAR SOFTWARE. | Publicación orgánica en TikTok |
+| `talleres/flutter-mvp/meta/a-idea-app-oscuro.png` | 4:5 | DE IDEA A APP EN TU CELULAR EN 4 SEMANAS. | Anuncio 2 |
+| `talleres/flutter-mvp/tiktok/a-idea-app-oscuro.png` | 9:16 | DE IDEA A APP EN TU CELULAR EN 4 SEMANAS. | Publicación orgánica en TikTok |
+| `empresas/meta/excel-oscuro.png` | 4:5 | ¿TU EMPRESA SIGUE OPERANDO EN EXCEL? | Anuncio 3 |
+| `empresas/tiktok/excel-oscuro.png` | 9:16 | ¿TU EMPRESA SIGUE OPERANDO EN EXCEL? | Publicación orgánica en TikTok |
 
 Las piezas de cursos llevan la franja "Mañana 8–12 · Noche 6–10 · Instituto IDEGO" y el WhatsApp 323 280 52 47. La de servicios lleva "10+ años en producción", "Diagnóstico gratis" y el WhatsApp. Ninguna muestra precio. Las 9:16 respetan las zonas seguras de TikTok (nada importante en los 140 px de arriba, los 420 px de abajo ni los 160 px de la derecha).
 
@@ -56,24 +56,24 @@ Pon los anuncios 0A y 0B en el mismo conjunto de anuncios de cursos (con los anu
 
 ### Variante "Geométrico lima" (14 piezas)
 
-Se generan con `npm run campana-2-lima` en `public/img/facebook/campana-2/lima/`. Usan el mismo texto que las oscuras, sin foto ni precio. Plantilla: `scripts/plantillas/pieza.html` (+ `lima.css`); los textos compartidos están en `scripts/facebook/campana-2-temas.js`. Las 9:16 respetan las zonas seguras de TikTok.
+Se generan con `npm run campana-2-lima` en `public/img/anuncios/<grupo>/{meta,tiktok}/` (sufijo `-lima`). Usan el mismo texto que las oscuras, sin foto ni precio. Plantilla: `scripts/plantillas/pieza.html` (+ `lima.css`); los textos compartidos están en `scripts/facebook/campana-2-temas.js`. Las 9:16 respetan las zonas seguras de TikTok.
 
 | Archivo | Formato | Diseño | Uso / anuncio con el que se empareja |
 |---|---|---|---|
-| `lima/opc-facebook.png` | 4:5 | Geométrico | Anuncio 0B (contra `opc-facebook.png` oscura) |
-| `lima/opc-tiktok.png` | 9:16 | Geométrico | Orgánico TikTok (0B) |
-| `lima/fullstack-js-facebook.png` | 4:5 | Geométrico | Anuncios 0A y 1 (contra `fullstack-js-facebook.png` oscura) |
-| `lima/fullstack-js-tiktok.png` | 9:16 | Geométrico | Orgánico TikTok |
-| `lima/flutter-firebase-mvp-facebook.png` | 4:5 | Geométrico | Anuncio 2 (contra la oscura) |
-| `lima/flutter-firebase-mvp-tiktok.png` | 9:16 | Geométrico | Orgánico TikTok |
-| `lima/servicios-facebook.png` | 4:5 | Geométrico | Anuncio 3 (contra la oscura) |
-| `lima/servicios-tiktok.png` | 9:16 | Geométrico | Orgánico TikTok |
-| `lima/bento-fullstack-js-facebook.png` | 4:5 | Bento (tarjetas) | Anuncios 0A y 1; prueba Bento vs geométrica |
-| `lima/bento-fullstack-js-tiktok.png` | 9:16 | Bento | Orgánico TikTok |
-| `lima/bento-flutter-firebase-mvp-facebook.png` | 4:5 | Bento | Anuncio 2; prueba Bento vs geométrica |
-| `lima/bento-flutter-firebase-mvp-tiktok.png` | 9:16 | Bento | Orgánico TikTok |
-| `lima/split-servicios-facebook.png` | 4:5 | Split (lima + tablero oscuro) | Anuncio 3; prueba Split vs geométrica |
-| `lima/split-servicios-tiktok.png` | 9:16 | Split (vertical) | Orgánico TikTok |
+| `talleres/paraguas/meta/m4-no-se-por-donde-lima.png` | 4:5 | Geométrico | Anuncio 0B (contra `talleres/paraguas/meta/m4-no-se-por-donde-oscuro.png` oscura) |
+| `talleres/paraguas/tiktok/m4-no-se-por-donde-lima.png` | 9:16 | Geométrico | Orgánico TikTok (0B) |
+| `talleres/web-fullstack/meta/a-aspiracion-lima.png` | 4:5 | Geométrico | Anuncios 0A y 1 (contra `talleres/web-fullstack/meta/a-aspiracion-oscuro.png` oscura) |
+| `talleres/web-fullstack/tiktok/a-aspiracion-lima.png` | 9:16 | Geométrico | Orgánico TikTok |
+| `talleres/flutter-mvp/meta/a-idea-app-lima.png` | 4:5 | Geométrico | Anuncio 2 (contra la oscura) |
+| `talleres/flutter-mvp/tiktok/a-idea-app-lima.png` | 9:16 | Geométrico | Orgánico TikTok |
+| `empresas/meta/excel-lima.png` | 4:5 | Geométrico | Anuncio 3 (contra la oscura) |
+| `empresas/tiktok/excel-lima.png` | 9:16 | Geométrico | Orgánico TikTok |
+| `talleres/web-fullstack/meta/a-resumen-bento.png` | 4:5 | Bento (tarjetas) | Anuncios 0A y 1; prueba Bento vs geométrica |
+| `talleres/web-fullstack/tiktok/a-resumen-bento.png` | 9:16 | Bento | Orgánico TikTok |
+| `talleres/flutter-mvp/meta/a-resumen-bento.png` | 4:5 | Bento | Anuncio 2; prueba Bento vs geométrica |
+| `talleres/flutter-mvp/tiktok/a-resumen-bento.png` | 9:16 | Bento | Orgánico TikTok |
+| `empresas/meta/excel-split.png` | 4:5 | Split (lima + tablero oscuro) | Anuncio 3; prueba Split vs geométrica |
+| `empresas/tiktok/excel-split.png` | 9:16 | Split (vertical) | Orgánico TikTok |
 
 ### Prueba A/B de estilo
 
@@ -87,7 +87,7 @@ Se generan con `npm run campana-2-lima` en `public/img/facebook/campana-2/lima/`
 
 ### Anuncio 0A · Gancho OPC "No necesitas 5 años"
 
-Pieza: `fullstack-js-facebook.png` (o la que prefieras para el paraguas).
+Pieza: `talleres/web-fullstack/meta/a-aspiracion-oscuro.png` (o la que prefieras para el paraguas).
 
 No necesitas 5 años de universidad ni un equipo de 10 personas para lanzar tus propias herramientas o apps.
 Hoy el juego favorece a la One Person Company: una sola persona con bases reales, el stack correcto y apoyo de IA puede construir, probar y operar productos en semanas.
@@ -99,7 +99,7 @@ Escríbenos por WhatsApp (323 280 52 47) y aparta tu lugar en el grupo piloto.
 
 ### Anuncio 0B · Gancho OPC "¿No sabes de tecnología?"
 
-Pieza: `opc-facebook.png`.
+Pieza: `talleres/paraguas/meta/m4-no-se-por-donde-oscuro.png`.
 
 ¿No sabes de tecnología?
 Eso no te detiene si tienes ganas de construir. No necesitas 5 años de universidad ni un equipo de 10 para empezar a crear tus propias ideas o automatizar procesos con las bases y herramientas necesarias.
@@ -113,7 +113,7 @@ Pieza visual 0B: Texto grande "¿NO SABES DE TECNOLOGÍA?" · Subtexto "One Pers
 
 ### Anuncio 1 · Taller 01 Web Full Stack (ángulo: No esperes 5 años)
 
-Pieza: `fullstack-js-facebook.png`.
+Pieza: `talleres/web-fullstack/meta/a-aspiracion-oscuro.png`.
 
 Texto principal:
 No necesitas ir 5 años a la universidad para empezar a construir tus propias ideas ni para entender cómo funciona el software real. 🚀
@@ -132,7 +132,7 @@ Botón: Enviar mensaje de WhatsApp
 
 ### Anuncio 2 · Taller 02 Flutter + Firebase (ángulo: velocidad de producto)
 
-Pieza: `flutter-firebase-mvp-facebook.png`.
+Pieza: `talleres/flutter-mvp/meta/a-idea-app-oscuro.png`.
 
 Texto principal:
 ¿Tienes una idea de app móvil y sigues posponiéndola porque crees que tomará meses o un equipo gigante? 📱⚡
@@ -150,7 +150,7 @@ Botón: Enviar mensaje de WhatsApp
 
 ### Anuncio 3 · Servicios B2B (empresarios locales)
 
-Pieza: `servicios-facebook.png`. Público: conjunto de servicios (25–55 años).
+Pieza: `empresas/meta/excel-oscuro.png`. Público: conjunto de servicios (25–55 años).
 
 Texto principal:
 ¿Tu empresa en Villavicencio sigue controlando inventarios, pedidos o cartera en hojas de cálculo sueltas? ⚠️
@@ -207,10 +207,10 @@ TikTok Ads exige video. Los PNG 9:16 sirven para **publicaciones orgánicas de f
 
 | Pieza | Caption |
 |---|---|
-| `opc-tiktok.png` | ¿No sabes de tecnología? Con bases reales y la IA como multiplicador puedes construir tus ideas en 4 semanas. Cupo piloto en Villavicencio. Escríbenos al 323 280 52 47. #Villavicencio #OnePersonCompany #AprenderAProgramar #IA #CodeJar |
-| `fullstack-js-tiktok.png` | No necesitas 5 años para crear software. 4 semanas, JavaScript de punta a punta y un sistema web real. Mañana o noche en Villavicencio. WhatsApp 323 280 52 47. #Villavicencio #OnePersonCompany #JavaScript #DesarrolloWeb #CodeJar |
-| `flutter-firebase-mvp-tiktok.png` | De idea a app en tu celular en 4 semanas con Flutter y Firebase. Cupos piloto. WhatsApp 323 280 52 47. #Villavicencio #OnePersonCompany #Flutter #Firebase #AppsMoviles |
-| `servicios-tiktok.png` | ¿Tu empresa sigue operando en Excel? Software a la medida e IA con 10+ años en producción. Diagnóstico gratis. WhatsApp 323 280 52 47. #Villavicencio #OnePersonCompany #Automatizacion #Pymes #CodeJar |
+| `talleres/paraguas/tiktok/m4-no-se-por-donde-oscuro.png` | ¿No sabes de tecnología? Con bases reales y la IA como multiplicador puedes construir tus ideas en 4 semanas. Cupo piloto en Villavicencio. Escríbenos al 323 280 52 47. #Villavicencio #OnePersonCompany #AprenderAProgramar #IA #CodeJar |
+| `talleres/web-fullstack/tiktok/a-aspiracion-oscuro.png` | No necesitas 5 años para crear software. 4 semanas, JavaScript de punta a punta y un sistema web real. Mañana o noche en Villavicencio. WhatsApp 323 280 52 47. #Villavicencio #OnePersonCompany #JavaScript #DesarrolloWeb #CodeJar |
+| `talleres/flutter-mvp/tiktok/a-idea-app-oscuro.png` | De idea a app en tu celular en 4 semanas con Flutter y Firebase. Cupos piloto. WhatsApp 323 280 52 47. #Villavicencio #OnePersonCompany #Flutter #Firebase #AppsMoviles |
+| `empresas/tiktok/excel-oscuro.png` | ¿Tu empresa sigue operando en Excel? Software a la medida e IA con 10+ años en producción. Diagnóstico gratis. WhatsApp 323 280 52 47. #Villavicencio #OnePersonCompany #Automatizacion #Pymes #CodeJar |
 
 ---
 

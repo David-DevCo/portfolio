@@ -1,6 +1,6 @@
 // Campaña 1 de Facebook/Instagram: Taller 01 (app móvil con Flutter y agentes de IA).
 // Uso: npm run campana-1   (CHROME_PATH para cambiar el binario de Chrome)
-// Salida: public/img/facebook/campana-1/
+// Salida: public/img/anuncios/archivo/campana-1/
 //   a-oferta.png, b-dolor.png, c-resultado.png   1080x1080 (feed, prueba A/B/C)
 //   carrusel-1..5.png                             1080x1080
 //   historia.png                                  1080x1920 (Stories/Reels, zonas seguras)
@@ -14,7 +14,7 @@ const si = require("react-icons/si");
 const fi = require("react-icons/fi");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const OUT = path.join(ROOT, "public", "img", "facebook", "campana-1");
+const OUT = path.join(ROOT, "public", "img", "anuncios", "archivo", "campana-1");
 const CHROME = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 const FOTO = "file://" + path.join(ROOT, "public", "img", "about", "me_2026.jpeg");
 const WA = "323 280 52 47";
